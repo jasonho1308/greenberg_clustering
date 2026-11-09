@@ -1,0 +1,65 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+type: object
+required: [seed, api_base, max_exact_items, max_download_bytes, cohorts, preprocessing, settings, evaluation]
+additionalProperties: false
+properties:
+  seed: {type: integer, minimum: 0}
+  api_base: {type: string, pattern: '^https://'}
+  max_exact_items: {type: integer, minimum: 3, maximum: 12}
+  max_download_bytes: {type: integer, minimum: 1}
+  cohorts:
+    type: object
+    minProperties: 1
+    additionalProperties:
+      type: object
+      required: [kind, description, label_type]
+      properties:
+        kind: {enum: [paper_eligibility, balanced_groups]}
+        description: {type: string}
+        label_type: {type: string}
+        project: {type: string}
+        race: {type: string}
+        sex: {type: string}
+        stages: {type: array, minItems: 1, items: {type: string}}
+        sample_type: {type: string}
+        n: {type: integer, minimum: 1, maximum: 12}
+        groups:
+          type: array
+          minItems: 1
+          items:
+            type: object
+            required: [project, sample_type, label, n]
+            properties:
+              project: {type: string}
+              sample_type: {type: string}
+              label: {type: string}
+              n: {type: integer, minimum: 1, maximum: 12}
+  preprocessing:
+    type: object
+    required: [expression_column, protein_coding_only, top_genes, epsilon]
+    additionalProperties: false
+    properties:
+      expression_column: {type: string}
+      protein_coding_only: {type: boolean}
+      top_genes: {type: integer, minimum: 1}
+      epsilon: {type: number, exclusiveMinimum: 0}
+  settings:
+    type: object
+    minProperties: 1
+    additionalProperties:
+      type: object
+      required: [kernel, temperature]
+      additionalProperties: false
+      properties:
+        kernel: {enum: [literal, median_sd]}
+        temperature: {type: number, exclusiveMinimum: 0}
+  evaluation:
+    type: object
+    required: [gumbel_samples, posterior_samples, baseline_k_min, baseline_k_max, baseline_n_init]
+    additionalProperties: false
+    properties:
+      gumbel_samples: {type: integer, minimum: 1}
+      posterior_samples: {type: integer, minimum: 1}
+      baseline_k_min: {type: integer, minimum: 2}
+      baseline_k_max: {type: integer, minimum: 2}
+      baseline_n_init: {type: integer, minimum: 1}

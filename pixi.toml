@@ -1,0 +1,31 @@
+[workspace]
+authors = ["Ho Cheuk Hai Jason <50993239+jasonho1308@users.noreply.github.com>"]
+channels = ["conda-forge", "bioconda"]
+name = "COMP3353"
+platforms = ["osx-64"]
+version = "0.1.0"
+
+[tasks]
+test = "python -m pytest -q"
+demo = "python demo.py"
+tcga = "snakemake --cores 4 --scheduler greedy --rerun-incomplete --printshellcmds"
+tcga-fetch = "snakemake --cores 4 --scheduler greedy --rerun-incomplete tcga_downloads"
+tcga-dry-run = "snakemake --cores 4 --scheduler greedy --dry-run"
+
+[dependencies]
+python = ">=3.11,<3.14"
+numpy = ">=2.5.4,<3"
+scipy = ">=1.18.1,<2"
+matplotlib = ">=3.11.2,<4"
+pytest = ">=9.2.0,<10"
+snakemake-minimal = ">=9.27.1,<10"
+pandas = ">=3.1.1,<4"
+requests = ">=2.34.2,<3"
+scikit-learn = ">=1.9.1,<2"
+pyyaml = ">=6.0.3,<7"
+python-build = ">=1.6.1,<2"
+hatchling = ">=1.33.0,<2"
+
+[pypi-dependencies]
+greenberg-clustering = { path = ".", editable = true }
+

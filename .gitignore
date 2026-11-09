@@ -1,0 +1,18 @@
+# pixi environments
+.pixi/*
+!.pixi/config.toml
+
+# Python caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Reproducible workflow outputs/download cache (not source code)
+.snakemake/
+resources/tcga/
+results/tcga/
+logs/tcga/
+dist/
+*.egg-info/
+
+results/

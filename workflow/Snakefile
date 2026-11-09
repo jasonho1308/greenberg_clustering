@@ -1,0 +1,41 @@
+"""Orchestration only: public TCGA data -> independent Greenberg library."""
+import json
+from pathlib import Path
+from snakemake.utils import min_version, validate
+
+min_version("9.0")
+configfile: "config/config.yaml"
+validate(config, "schemas/config.schema.yaml")
+
+DATASETS = list(config["cohorts"])
+SETTINGS = list(config["settings"])
+METHODS = ("exact", "tree", "paired_atom", "exact_mc", "perturb_map", "kmeans", "ward", "average")
+RESOLVED = "results/tcga/config.resolved.json"
+
+wildcard_constraints:
+    dataset="|".join(DATASETS),
+    setting="|".join(SETTINGS),
+    file_id="[0-9a-f-]{36}"
+
+rule all:
+    input:
+        "results/tcga/report.md",
+        "results/tcga/report.html",
+        "results/tcga/evaluation.csv",
+        "results/tcga/evaluation_summary.png",
+        "results/tcga/report_checks.json",
+        expand("results/tcga/{dataset}/{setting}/metrics.json", dataset=DATASETS, setting=SETTINGS),
+        expand("results/tcga/{dataset}/{setting}/method_metrics.csv", dataset=DATASETS, setting=SETTINGS),
+        expand("results/tcga/{dataset}/{setting}/assignments.csv", dataset=DATASETS, setting=SETTINGS),
+        expand("results/tcga/{dataset}/{setting}/pairwise_comparison.csv", dataset=DATASETS, setting=SETTINGS),
+        expand("results/tcga/{dataset}/{setting}/pairwise_{method}.csv", dataset=DATASETS, setting=SETTINGS, method=METHODS),
+        expand("results/tcga/{dataset}/{setting}/uncertainty.png", dataset=DATASETS, setting=SETTINGS),
+        expand("results/tcga/{dataset}/{setting}/approximation_scatter.png", dataset=DATASETS, setting=SETTINGS)
+    default_target: True
+
+include: "rules/config.smk"
+include: "rules/common.smk"
+include: "rules/download.smk"
+include: "rules/preprocess.smk"
+include: "rules/evaluate.smk"
+include: "rules/report.smk"
