@@ -1,12 +1,4 @@
 """5 only: verified historical expression -> numerical preparation -> figure."""
-import json
-from pathlib import Path
-
-BRCA_5_SOURCE = "resources/paper/original_tcga_brca11"
-BRCA_5_RAW = [
-    f"{BRCA_5_SOURCE}/raw/{row['filename']}"
-    for row in json.loads(Path(f"{BRCA_5_SOURCE}/sample_mapping.json").read_text())
-]
 BRCA_5_CODE = [
     "src/greenberg_clustering/core.py",
     "src/greenberg_clustering/large.py",
@@ -21,10 +13,10 @@ BRCA_5_CODE = [
 
 rule prepare_brca_5:
     input:
-        raw=BRCA_5_RAW,
-        manifest=f"{BRCA_5_SOURCE}/official_retirement_manifest.tsv",
-        mapping=f"{BRCA_5_SOURCE}/sample_mapping.json",
-        subtypes=f"{BRCA_5_SOURCE}/subtypes/reference_labels_primary_2018.csv",
+        raw=ORIGINAL_BRCA_RAW,
+        manifest=ORIGINAL_BRCA_MANIFEST,
+        mapping=ORIGINAL_BRCA_MAPPING,
+        subtypes=f"{ORIGINAL_BRCA_SOURCE}/subtypes/reference_labels_primary_2018.csv",
         script="scripts/figures/prepare_brca.py",
         code=BRCA_5_CODE,
     output:

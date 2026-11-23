@@ -1,4 +1,7 @@
 """Selected figures only; inference remains an independent Python library."""
+import json
+from pathlib import Path
+
 from snakemake.utils import min_version
 
 min_version("9.0")
@@ -25,6 +28,14 @@ rule paper_all:
 rule presentation_all:
     input:
         [config["figures"][identifier]["output"] for identifier in ("5", "6", "7", "8")]
+
+ORIGINAL_BRCA_SOURCE = "resources/paper/original_tcga_brca11"
+ORIGINAL_BRCA_MAPPING = f"{ORIGINAL_BRCA_SOURCE}/sample_mapping.json"
+ORIGINAL_BRCA_MANIFEST = f"{ORIGINAL_BRCA_SOURCE}/official_retirement_manifest.tsv"
+ORIGINAL_BRCA_RAW = [
+    f"{ORIGINAL_BRCA_SOURCE}/raw/{row['filename']}"
+    for row in json.loads(Path(ORIGINAL_BRCA_MAPPING).read_text())
+]
 
 include: "rules/figures_paper.smk"
 include: "rules/figures_brca.smk"

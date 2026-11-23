@@ -26,6 +26,7 @@ from greenberg_clustering.paper_model import preprocess_expression
 
 MANIFEST_SHA256 = 'b570543a3752f630a1ce7547bbc7c42937901cd19c831725869173f55f44d7eb'
 MANIFEST_URL = 'https://raw.githubusercontent.com/NCI-GDC/gdc-docs/c56f810eb575c099722f46debc61760a2b653649/docs/Data/Release_Notes/GCv36_Manifests/TCGA-BRCA.tsv'
+SOURCE_DIR = Path('resources/paper/original_tcga_brca11')
 DEFAULT_SETTINGS = {'top_genes': 3000, 'epsilon': 1e-16, 'log_base': 2,
                     'graph_neighbors': 3, 'baseline_seed': 3353}
 
@@ -74,17 +75,20 @@ def load_original(data_dir):
             'gene_ids': np.asarray(genes), 'mapping': mapping, 'file_checks': checks}
 
 
-def run(project, output_dir):
-    project, output = Path(project).resolve(), Path(output_dir).resolve()
-    source = project / 'resources/paper/original_tcga_brca11'
-    loaded = load_original(source)
+def load_settings(config):
     settings = dict(DEFAULT_SETTINGS)
-    config = project / 'config/original_brca.yaml'
     if config.exists():
         supplied = yaml.safe_load(config.read_text())
         if not isinstance(supplied, dict) or set(supplied) - set(settings):
             raise ValueError('unknown original-cohort settings')
         settings.update(supplied)
+    return settings
+
+
+def run(project, output_dir):
+    project, output = Path(project).resolve(), Path(output_dir).resolve()
+    loaded = load_original(project / SOURCE_DIR)
+    settings = load_settings(project / 'config/original_brca.yaml')
     prepared = preprocess_expression(loaded['expression'], top_genes=settings['top_genes'],
                                      epsilon=settings['epsilon'], log_base=settings['log_base'])
     reference = list(csv.DictReader((project / 'resources/paper/figure2_scores.csv').open()))

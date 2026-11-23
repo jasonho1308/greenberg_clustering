@@ -28,7 +28,9 @@ The internal empty-set score is zero for this construction, but the empty set is
 
 Section 5.2 describes variance selection, log-transformed expression and distance-derived affinities, but leaves numerical details incomplete.[2] The original eleven historical expression files and complete identity mappings have subsequently been recovered and checked against the official GDC retirement manifest. Top-3000 raw-variance selection followed by `log2(x+1e-16)` and centered **negative distances** reproduces all 55 affinities to about 1e-4. Log base and offset are empirically supported, not recovered author code. The original Figure 3 stochastic settings remain unresolved.
 
-Published vector x coordinates supply 55 input scores. The independently recovered y coordinates and rounded Figure 5 annotations are verification targets only. 1/3/4 remain explicitly published-score figures; 5 is separately prepared from verified historical expression. 2 is a digitized published reference, not fresh sampling. The unselected perturb-and-MAP plot was removed, while the library algorithm remains available.
+Repository Figures 1, 3 and 4 recompute all 55 pairwise affinities from the verified historical expression files, and 1 and 4 use those affinities for exact inference. Published vector x and y coordinates and the paper’s rounded heatmap annotations are verification targets only. Repository Figure 5 uses the same expression files for its method comparison. Repository Figure 2 is a digitized published reference, not fresh sampling. The unselected perturb-and-MAP plot was removed, while the library algorithm remains available.
+
+The three plots use the paper’s layout, axis labels, and highlights. The heatmaps reproduce every printed cell label to one decimal place, including the mirrored `-0.0` labels for 6a88/0232 in paper Figure 5. The largest scatter-coordinate differences from the digitized paper Figure 2 are 0.000051 PDF points horizontally and 0.000084 vertically. The PDF coordinates are finite-precision references, not full-precision author data; the plots are not claimed to be pixel-identical.
 
 ## Provenance
 

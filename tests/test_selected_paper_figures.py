@@ -14,19 +14,28 @@ from clustering_reproduction.figures import paper
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def test_vector_precision_and_independent_marginal_references():
-    _, source, scores, logs, metadata = paper._score_context(ROOT, inference=True)
-    assert logs is not None
+def test_published_coordinates_only_validate_expression_derived_values(tmp_path):
+    project = tmp_path / "project"
+    (project / "resources/paper").mkdir(parents=True)
+    (project / "config").symlink_to(ROOT / "config", target_is_directory=True)
+    for path in (ROOT / "resources/paper").iterdir():
+        if path.name != "figure2_scores.csv":
+            (project / "resources/paper" / path.name).symlink_to(path)
+
     frame = pd.read_csv(ROOT / "resources/paper/figure2_scores.csv")
-    np.testing.assert_array_equal(scores[frame.i, frame.j], frame.score)
-    # Do not replace input scores with their printed one-decimal annotations.
-    assert not np.array_equal(scores, paper.upper_matrix(source["score_upper_rows"]))
-    assert len(metadata["pairs"]) == 55
-    assert metadata["verification"]["figure2_vector_reference"]["max_absolute_error"] < .002
-    np.testing.assert_array_equal(np.round(logs, 1),
-                                  paper.upper_matrix(source["reference_log_pair_upper_rows"]))
-    assert metadata["verification"]["figure5_rounded_reference"]["passed"]
-    assert logs.min() < -660  # computed in log space, not underflowed probabilities
+    reference = project / "resources/paper/figure2_scores.csv"
+    frame.to_csv(reference, index=False)
+    original = paper.figure_1(project, tmp_path / "original.png")
+    frame["score"] += .00001
+    frame["published_log_pair_reference"] += .0001
+    frame.to_csv(reference, index=False)
+    shifted = paper.figure_1(project, tmp_path / "shifted.png")
+
+    assert original["score_matrix"] == shifted["score_matrix"]
+    assert original["log_marginal_matrix"] == shifted["log_marginal_matrix"]
+    assert original["verification"]["figure2_vector_reference"] != shifted["verification"]["figure2_vector_reference"]
+    assert len(original["pairs"]) == 55
+    assert np.min(original["log_marginal_matrix"]) < -660  # no probability underflow
 
 
 @pytest.mark.parametrize("figure_id", ["1", "2", "3", "4"])
@@ -42,17 +51,44 @@ def test_distinct_cli_from_unrelated_working_directory(tmp_path, figure_id):
     assert stored["figure_id"] == figure_id == printed["figure_id"]
     assert stored["render_verification"]["plot_values_equal_source_arrays"]
     actual = mpimg.imread(output)
-    expected_size = [1460, 920] if figure_id in ("1", "2") else [1618, 1460]
+    expected_size = [1460, 920] if figure_id == "2" else [1152, 864]
     assert stored["render_verification"]["png_size_pixels"] == expected_size
     assert [actual.shape[1], actual.shape[0]] == expected_size
-    assert "<svg" in output.with_suffix(".svg").read_text()
+    svg = output.with_suffix(".svg").read_text()
+    assert "<svg" in svg
     assert {p.name for p in tmp_path.iterdir()} == {
         f"{figure_id}.png", f"{figure_id}.svg", f"{figure_id}.verification.json"}
     if figure_id == "2":
         assert stored["new_simulation"] is False
         assert stored["inference_executed"] is False
         assert stored["n_points"] == 55
-        assert "NOT a new simulation" in output.with_suffix(".svg").read_text()
+        assert "NOT a new simulation" in svg
+        assert stored["original_expression_reproduced"] is False
+    else:
+        assert stored["original_expression_reproduced"]
+        assert stored["published_values_used_only_for_validation"]
+        assert len(stored["original_files_verified"]) == 11
+        assert all(file["md5_verified"] and file["size_verified"] for file in stored["original_files_verified"])
+        assert stored["preprocessing"]["n_selected_features"] == 3000
+        assert stored["verification"]["figure2_vector_scores"]["max_absolute_error_pdf_points"] < .0001
+        assert stored["verification"]["figure4_rounded_scores"]["rounded_to_one_decimal_equal"]
+        frame = pd.read_csv(ROOT / "resources/paper/figure2_scores.csv")
+        scores = np.asarray(stored["score_matrix"])[frame.i, frame.j]
+        assert not np.array_equal(scores, frame.score)
+        if figure_id == "3":
+            assert "log_marginal_matrix" not in stored
+            assert stored["verification"]["plotted_matrix_equal_expression_scores"]
+        else:
+            assert stored["verification"]["figure2_vector_reference"]["max_absolute_error_pdf_points"] < .0001
+            assert stored["verification"]["figure5_rounded_reference"]["rounded_to_one_decimal_equal"]
+        if figure_id == "1":
+            assert "<!-- Pairwise Energies and Marginals -->" in svg
+        elif figure_id == "3":
+            assert "<!-- Similarity -->" in svg
+        else:
+            assert "<!-- Log Marginal Prob -->" in svg
+            assert svg.count("<!-- -0.0 -->") == 2
+            assert stored["verification"]["figure5_rounded_reference"]["signed_zeros_equal"]
 
 
 def test_reference_renderer_never_calls_numerical_model(tmp_path, monkeypatch):

@@ -78,7 +78,7 @@ PNG/SVG outputs are declared per rule; presentation plots also provide PDF copie
 
 ## Inputs and interpretation
 
-- **Figures 1, 3 and 4:** precise input affinities recovered from PDF vectors enter library inference. Published output coordinates and rounded marginal annotations are validation targets only. No expression is fabricated from plot coordinates.
+- **Figures 1, 3 and 4:** recomputed from the same 11 verified historical BRCA HTSeq–FPKM-UQ expression files as Figure 5 (processed expression, not raw sequencing reads). Figure 3 shows affinity scores computed by selecting the 3,000 highest-variance genes, applying `log2(x+1e-16)`, and centering negative Euclidean distances. Figures 1 and 4 run exact inference on those scores. PDF-derived scores and marginals are used only for validation.
 - **Figure 2:** redraw of digitized published Figure 3 coordinates, explicitly **not a new perturb-and-MAP simulation**. Its original stochastic scale/settings remain unresolved. The sampling algorithm is still available in the library; only the unselected rerun plot was removed.
 - **Figure 5:** verified original historical HTSeq--FPKM-UQ files, not the different current-GDC cohort. `load_original` checks the pinned retirement manifest, file sizes/MD5s, and exact identities. The recovered preprocessing is top-3000 raw-variance selection followed by `log2(x+1e-16)`. These parameter values are empirically supported, not recovered author code. Source subtype annotations preserve their identifier resolution and provenance.
 - **Figure 6:** published UMAP coordinates, C1/C2 labels, and available mercaptopurine measurements. This is a source-data redraw, not a Greenberg clustering run or clinical treatment recommendation.

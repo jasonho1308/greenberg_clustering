@@ -1,9 +1,18 @@
 # Selected paper figures only; include from the parent workflow.
 # Each rule writes exactly one PNG, its SVG, and structured verification.
+PAPER_EXPRESSION_INPUTS = [
+    *ORIGINAL_BRCA_RAW,
+    ORIGINAL_BRCA_MANIFEST,
+    ORIGINAL_BRCA_MAPPING,
+    "config/original_brca.yaml",
+    "reproduction/src/clustering_reproduction/original_brca.py",
+    "src/greenberg_clustering/paper_model.py",
+]
 
 
 rule figure_1:
     input:
+        expression=PAPER_EXPRESSION_INPUTS,
         config="config/paper.yaml",
         provenance="resources/paper/extraction_provenance.json",
         library="reproduction/src/clustering_reproduction/figures/paper.py",
@@ -12,7 +21,6 @@ rule figure_1:
         scores="resources/paper/figure2_scores.csv",
         specification="resources/paper/source_audit.json",
         core="src/greenberg_clustering/core.py",
-        paper_model="src/greenberg_clustering/paper_model.py",
     output:
         png="results/paper/figure_1.png",
         svg="results/paper/figure_1.svg",
@@ -48,6 +56,7 @@ rule figure_2:
 
 rule figure_3:
     input:
+        expression=PAPER_EXPRESSION_INPUTS,
         config="config/paper.yaml",
         provenance="resources/paper/extraction_provenance.json",
         library="reproduction/src/clustering_reproduction/figures/paper.py",
@@ -70,6 +79,7 @@ rule figure_3:
 
 rule figure_4:
     input:
+        expression=PAPER_EXPRESSION_INPUTS,
         config="config/paper.yaml",
         provenance="resources/paper/extraction_provenance.json",
         library="reproduction/src/clustering_reproduction/figures/paper.py",
@@ -78,7 +88,6 @@ rule figure_4:
         scores="resources/paper/figure2_scores.csv",
         specification="resources/paper/source_audit.json",
         core="src/greenberg_clustering/core.py",
-        paper_model="src/greenberg_clustering/paper_model.py",
     output:
         png="results/paper/figure_4.png",
         svg="results/paper/figure_4.svg",
