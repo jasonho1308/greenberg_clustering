@@ -1,0 +1,33 @@
+{
+  "url": "https://api.gdc.cancer.gov/files?filters=%7B%22op%22%3A%22and%22%2C%22content%22%3A%5B%7B%22op%22%3A%22in%22%2C%22content%22%3A%7B%22field%22%3A%22cases.project.project_id%22%2C%22value%22%3A%5B%22TCGA-LUAD%22%5D%7D%7D%2C%7B%22op%22%3A%22in%22%2C%22content%22%3A%7B%22field%22%3A%22data_type%22%2C%22value%22%3A%5B%22Gene+Expression+Quantification%22%5D%7D%7D%2C%7B%22op%22%3A%22in%22%2C%22content%22%3A%7B%22field%22%3A%22analysis.workflow_type%22%2C%22value%22%3A%5B%22STAR+-+Counts%22%5D%7D%7D%2C%7B%22op%22%3A%22in%22%2C%22content%22%3A%7B%22field%22%3A%22access%22%2C%22value%22%3A%5B%22open%22%5D%7D%7D%5D%7D&fields=file_id%2Cfile_name%2Cfile_size%2Cmd5sum%2Caccess%2Canalysis.workflow_type%2Ccases.case_id%2Ccases.submitter_id%2Ccases.project.project_id%2Ccases.samples.sample_id%2Ccases.samples.submitter_id%2Ccases.samples.sample_type%2Ccases.samples.portions.analytes.aliquots.aliquot_id%2Ccases.samples.portions.analytes.aliquots.submitter_id&size=500&from=500&sort=file_id%3Aasc",
+  "parameters": {
+    "filters": "{\"op\":\"and\",\"content\":[{\"op\":\"in\",\"content\":{\"field\":\"cases.project.project_id\",\"value\":[\"TCGA-LUAD\"]}},{\"op\":\"in\",\"content\":{\"field\":\"data_type\",\"value\":[\"Gene Expression Quantification\"]}},{\"op\":\"in\",\"content\":{\"field\":\"analysis.workflow_type\",\"value\":[\"STAR - Counts\"]}},{\"op\":\"in\",\"content\":{\"field\":\"access\",\"value\":[\"open\"]}}]}",
+    "fields": "file_id,file_name,file_size,md5sum,access,analysis.workflow_type,cases.case_id,cases.submitter_id,cases.project.project_id,cases.samples.sample_id,cases.samples.submitter_id,cases.samples.sample_type,cases.samples.portions.analytes.aliquots.aliquot_id,cases.samples.portions.analytes.aliquots.submitter_id",
+    "size": 500,
+    "from": 500,
+    "sort": "file_id:asc"
+  },
+  "retrieved_utc": "2026-11-09T15:02:29.061487+00:00",
+  "status_code": 200,
+  "headers": {
+    "Date": "Mon, 09 Nov 2026 15:02:28 GMT",
+    "Server": "Apache",
+    "X-GDC-status": "OK",
+    "X-GDC-version": "1",
+    "X-GDC-tag": "8.5.0",
+    "X-GDC-data_release": "Data Release 46.0 - August 10, 2026",
+    "X-GDC-data_release_version": "{'major': 46, 'minor': 0, 'release_date': '2026-08-10'}",
+    "X-GDC-commit": "8f7c2a51ab0084b216ad1b62a3fae8b945439c53",
+    "Access-Control-Allow-Origin": "*",
+    "Access-Control-Expose-Headers": "Content-Disposition",
+    "Keep-Alive": "timeout=5, max=91",
+    "Connection": "Keep-Alive",
+    "Content-Type": "application/json",
+    "X-Frame-Options": "SAMEORIGIN",
+    "Strict-Transport-Security": "max-age=63072001; includeSubdomains; preload",
+    "Vary": "Accept-Encoding",
+    "Content-Encoding": "gzip",
+    "Content-Length": "28189"
+  },
+  "sha256": "164f4133c49598c409259b9b2f5dad8dbda79090bdc944a2fe1e093e4fdb5822"
+}

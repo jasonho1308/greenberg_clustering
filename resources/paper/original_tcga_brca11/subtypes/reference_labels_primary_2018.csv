@@ -1,0 +1,12 @@
+paper_label,TCGA_case_id,TCGA_sample_id,TCGA_RNA_aliquot_id,Subtype_mRNA,Subtype_Selected,intrinsic_subtype_reference,source_line,reference_source
+a8f5,TCGA-B6-A402,TCGA-B6-A402-01A,TCGA-B6-A402-01A-11R-A239-07,Basal,BRCA.Basal,Basal-like,1401,Thorsson 2018 GDC publication resource: TCGASubtype.20170308.tsv
+6a88,TCGA-BH-A0BW,TCGA-BH-A0BW-01A,TCGA-BH-A0BW-01A-11R-A115-07,Basal,BRCA.Basal,Basal-like,705,Thorsson 2018 GDC publication resource: TCGASubtype.20170308.tsv
+7b57,TCGA-S3-AA14,TCGA-S3-AA14-01A,TCGA-S3-AA14-01A-11R-A41B-07,LumA,BRCA.LumA,Luminal A,1606,Thorsson 2018 GDC publication resource: TCGASubtype.20170308.tsv
+73ac,TCGA-E2-A15O,TCGA-E2-A15O-01A,TCGA-E2-A15O-01A-11R-A115-07,LumA,BRCA.LumA,Luminal A,770,Thorsson 2018 GDC publication resource: TCGASubtype.20170308.tsv
+28a2,TCGA-A2-A259,TCGA-A2-A259-01A,TCGA-A2-A259-01A-11R-A16F-07,LumA,BRCA.LumA,Luminal A,1246,Thorsson 2018 GDC publication resource: TCGASubtype.20170308.tsv
+c532,TCGA-A2-A3XZ,TCGA-A2-A3XZ-01A,TCGA-A2-A3XZ-01A-42R-A239-07,Her2,BRCA.Her2,HER2-enriched,1392,Thorsson 2018 GDC publication resource: TCGASubtype.20170308.tsv
+200e,TCGA-BH-A0B0,TCGA-BH-A0B0-01A,TCGA-BH-A0B0-01A-21R-A115-07,LumA,BRCA.LumA,Luminal A,746,Thorsson 2018 GDC publication resource: TCGASubtype.20170308.tsv
+62da,TCGA-A2-A0YF,TCGA-A2-A0YF-01A,TCGA-A2-A0YF-01A-21R-A109-07,LumA,BRCA.LumA,Luminal A,662,Thorsson 2018 GDC publication resource: TCGASubtype.20170308.tsv
+0232,TCGA-BH-A0AV,TCGA-BH-A0AV-01A,TCGA-BH-A0AV-01A-31R-A115-07,Basal,BRCA.Basal,Basal-like,745,Thorsson 2018 GDC publication resource: TCGASubtype.20170308.tsv
+74ca,TCGA-BH-A209,TCGA-BH-A209-01A,TCGA-BH-A209-01A-11R-A157-07,LumB,BRCA.LumB,Luminal B,1160,Thorsson 2018 GDC publication resource: TCGASubtype.20170308.tsv
+d6fa,TCGA-GM-A2DO,TCGA-GM-A2DO-01A,TCGA-GM-A2DO-01A-11R-A18M-07,LumB,BRCA.LumB,Luminal B,1357,Thorsson 2018 GDC publication resource: TCGASubtype.20170308.tsv

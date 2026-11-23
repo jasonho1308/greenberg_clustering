@@ -7,37 +7,22 @@ import json
 from pathlib import Path
 import time
 
-import matplotlib
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt
 import numpy as np
 from scipy.cluster.hierarchy import linkage
 from scipy.spatial.distance import pdist, squareform
 
-from greenberg_clustering import ClusterTrellis, TreeTrellis, correlation_log_energies
+from greenberg_clustering import ClusterTrellis, TreeTrellis, correlation_log_energies, preprocess_expression
 from greenberg_clustering.supports import hierarchical_tree, paired_atom_sparse
 
 
 def expression_affinities(expression: np.ndarray, top_genes: int = 3000,
                           epsilon: float = 1e-8) -> np.ndarray:
-    """Section 5.2-style preprocessing, samples x genes, not an exact replication.
+    """Published-figure profile: raw variance, log, centered negative distances.
 
-    Select raw-expression high-variance features, log(x+epsilon), then centered
-    exp(-Euclidean distance). Epsilon and score scaling are explicit choices;
-    original patient identifiers, input values, and all original settings are
-    not provided by the attached paper.
+    Arbitrary expression input is not represented as a reproduction of the
+    independently recovered historical patient cohort.
     """
-    x = np.asarray(expression, dtype=float)
-    if x.ndim != 2 or min(x.shape) == 0 or not np.isfinite(x).all() or (x < 0).any():
-        raise ValueError("expression must be a nonempty, finite, nonnegative samples x genes matrix")
-    if top_genes < 1 or not np.isfinite(epsilon) or epsilon <= 0:
-        raise ValueError("top_genes and epsilon must be positive")
-    chosen = np.argsort(-x.var(axis=0), kind="stable")[:top_genes]
-    x = np.log(x[:, chosen] + epsilon)
-    similarities = np.exp(-pdist(x, metric="euclidean"))
-    if len(similarities):
-        similarities -= similarities.mean()
-    return squareform(similarities) if len(x) > 1 else np.zeros((1, 1))
+    return preprocess_expression(expression, top_genes=top_genes, epsilon=epsilon).scores
 
 
 def synthetic_scores(n: int, seed: int) -> np.ndarray:
@@ -65,7 +50,7 @@ def main(argv: list[str] | None = None) -> dict:
     parser.add_argument("--n-items", type=int, default=11, help="synthetic dataset size (default: 11)")
     parser.add_argument("--seed", type=int, default=3353)
     parser.add_argument("--temperature", type=float, default=1.0)
-    parser.add_argument("--objective", choices=["within", "within-minus-across"], default="within-minus-across")
+
     parser.add_argument("--top-genes", type=int, default=3000)
     parser.add_argument("--epsilon", type=float, default=1e-8)
     parser.add_argument("--score-scale", type=float, default=1.0)
@@ -88,8 +73,7 @@ def main(argv: list[str] | None = None) -> dict:
         scores, data_source = synthetic_scores(args.n_items, args.seed), "synthetic planted signed affinities; not TCGA"
     scores = scores * args.score_scale
     start = time.perf_counter()
-    energies = correlation_log_energies(scores, temperature=args.temperature,
-                                       objective=args.objective, max_items=args.max_items)
+    energies = correlation_log_energies(scores, temperature=args.temperature, max_items=args.max_items)
     full = ClusterTrellis(energies, max_items=args.max_items).fit()
     exact_pairs = full.pairwise_marginals()
     elapsed = time.perf_counter() - start
@@ -103,7 +87,7 @@ def main(argv: list[str] | None = None) -> dict:
         np.savetxt(out / f"{name}.csv", matrix, delimiter=",", fmt="%.12g")
     report = {
         "source": data_source, "n_items": len(scores), "seed": args.seed,
-        "temperature": args.temperature, "objective": args.objective,
+        "temperature": args.temperature, "objective": "within",
         "score_scale": args.score_scale,
         "expression_preprocessing": ({"top_genes": args.top_genes, "epsilon": args.epsilon}
                                       if args.expression else None),
@@ -124,19 +108,6 @@ def main(argv: list[str] | None = None) -> dict:
     assert np.allclose(exact_pairs, exact_pairs.T)
     assert np.allclose(np.diag(exact_pairs), 1)
     (out / "summary.json").write_text(json.dumps(report, indent=2, allow_nan=False) + "\n")
-    fig, axes = plt.subplots(1, 4, figsize=(17, 4), constrained_layout=True)
-    for ax, matrix, title in zip(axes, [scores, exact_pairs, sparse_pairs, tree_pairs],
-                                 ["Signed affinities", "Exact P(same cluster)",
-                                  "Paired-atom sparse", "Hierarchy cuts"]):
-        limits = {"vmin": 0, "vmax": 1} if ax is not axes[0] else {}
-        image = ax.imshow(matrix, cmap="viridis" if limits else "coolwarm", **limits)
-        ax.set_title(title)
-        ax.set_xlabel("Observation")
-        ax.set_ylabel("Observation")
-        fig.colorbar(image, ax=ax, fraction=0.046)
-    fig.suptitle(f"Clustering uncertainty: {len(scores)} observations ({'synthetic' if not args.scores and not args.expression else 'user data'})")
-    fig.savefig(out / "uncertainty.png", dpi=170)
-    plt.close(fig)
     print(json.dumps(report, indent=2, allow_nan=False))
     print(f"Artifacts: {out.resolve()}")
     return report

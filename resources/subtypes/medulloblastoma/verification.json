@@ -1,0 +1,148 @@
+{
+  "status": "PASS",
+  "artifact": "/Users/jason/Documents/Code/HKU/COMP3353/resources/subtypes/medulloblastoma/prepared.npz",
+  "shape": [
+    73,
+    54675
+  ],
+  "classes": {
+    "Group3": 16,
+    "Group4": 39,
+    "SHH": 10,
+    "WNT": 8
+  },
+  "source_raw_subgroups": {
+    "G3": 16,
+    "G4": 39,
+    "SHH": 10,
+    "SHH OUTLIER": 1,
+    "U": 2,
+    "WNT": 8
+  },
+  "exclusions": [
+    {
+      "sample_id": "GSM918618",
+      "source_title": "SJMB073",
+      "source_column_index": 40,
+      "source_name": "Medulloblastoma",
+      "description": "primary tumor",
+      "platform": "GPL570",
+      "raw_subgroup": "U",
+      "label": "",
+      "included": false,
+      "exclusion_reason": "unknown subgroup U",
+      "age": "10yrs 10mos",
+      "sex": "Male",
+      "ethnic": "White",
+      "m_stage_as_provided": "MB-Myo"
+    },
+    {
+      "sample_id": "GSM918628",
+      "source_title": "SJMB118",
+      "source_column_index": 50,
+      "source_name": "Medulloblastoma",
+      "description": "primary tumor",
+      "platform": "GPL570",
+      "raw_subgroup": "SHH OUTLIER",
+      "label": "",
+      "included": false,
+      "exclusion_reason": "noncanonical/ambiguous provider subgroup: SHH OUTLIER",
+      "age": "8yrs 4mos",
+      "sex": "Male",
+      "ethnic": "Black",
+      "m_stage_as_provided": "MB-DN"
+    },
+    {
+      "sample_id": "GSM918644",
+      "source_title": "SJMB131",
+      "source_column_index": 66,
+      "source_name": "Medulloblastoma",
+      "description": "primary tumor",
+      "platform": "GPL570",
+      "raw_subgroup": "U",
+      "label": "",
+      "included": false,
+      "exclusion_reason": "unknown subgroup U",
+      "age": "9yrs 1mos",
+      "sex": "Female",
+      "ethnic": "Asian",
+      "m_stage_as_provided": "MB-Myo"
+    }
+  ],
+  "all_source_values_checked": 4155300,
+  "expression_stats": {
+    "shape": [
+      73,
+      54675
+    ],
+    "dtype": "float64",
+    "min": 3.00072,
+    "max": 12.20074,
+    "quantiles": [
+      3.00072,
+      3.100092,
+      4.007333,
+      4.997888,
+      6.345285,
+      9.27862561999999,
+      12.20074
+    ],
+    "missing_or_nonfinite_count": 0,
+    "constant_feature_count": 0
+  },
+  "patient_uniqueness_verified": false,
+  "files": {
+    "GSE37418_family.soft.gz": {
+      "bytes": 42772336,
+      "sha256": "396e4c7c3e6ea66d50b09f201aef9337cc8b398dcdb2b51886c56de708e1ccd6"
+    },
+    "GSE37418_family.soft.gz.http.json": {
+      "bytes": 1233,
+      "sha256": "7ebb2e4428b5e8aeb664b996ce8dad150649d86d4993df0725c24a408b81053f"
+    },
+    "GSE37418_series_matrix.txt.gz": {
+      "bytes": 14049142,
+      "sha256": "104f6841218bcab68b23de777a70f082cf8a775f85cd6e9636e3bee2ddb71a23"
+    },
+    "GSE37418_series_matrix.txt.gz.http.json": {
+      "bytes": 1255,
+      "sha256": "ac6ffd960b7f1b27fe7bcbd32fbac1fea44fe224334e0dac8a4ee1bcd9c30213"
+    },
+    "GSE37418_series_metadata.txt": {
+      "bytes": 6668,
+      "sha256": "4803bd364957028f6a0ece214df6d0b4622abb16718a20d22bd31e88b7db96c4"
+    },
+    "GSE37418_series_metadata.txt.http.json": {
+      "bytes": 1645,
+      "sha256": "d392034419eafbef66fea9924d772cedfaf3b17edc441512ef8d1ef6f7931860"
+    },
+    "README.md": {
+      "bytes": 3947,
+      "sha256": "49a9642e7568f04edb8f7f034b36645f01eb62be872cc6a132f49214380695ae"
+    },
+    "cohort.json": {
+      "bytes": 10339,
+      "sha256": "ca667de85f0e953d913432cb709e07f64156809ef907e3caabaf53e027391097"
+    },
+    "prepare_benchmark.py": {
+      "bytes": 11568,
+      "sha256": "40fec81650ae02204eeccd109695277efa2a9ee4b55512a332a3f80fac229623"
+    },
+    "prepared.npz": {
+      "bytes": 18773538,
+      "sha256": "c9c7ca7bd8ba8cf4f376ef902b04733bdd841d065b3986e506f1a0d37108b315"
+    },
+    "sample_metadata.json": {
+      "bytes": 257519,
+      "sha256": "c80960c0564a30cec538420ac261c8d2d1dd1d18363f4192a2ec42b62f5b42ed"
+    },
+    "samples.tsv": {
+      "bytes": 7632,
+      "sha256": "1540bf043e1adfc54fb96e8bf06c82ac194aa7a8d058bcf7e611aa8b95e45d4a"
+    },
+    "source_samples.tsv": {
+      "bytes": 8022,
+      "sha256": "f4f96b6191e45e1980d75de3e1e0f5b6163bf82af2a4d81acea341f9950c331d"
+    }
+  }
+}

@@ -1,18 +1,23 @@
-# pixi environments
+# Pixi environments
 .pixi/*
 !.pixi/config.toml
+examples/standalone/.pixi/
 
-# Python caches
+# Python / workflow caches and generated artifacts
 __pycache__/
 *.py[cod]
 .pytest_cache/
-
-# Reproducible workflow outputs/download cache (not source code)
 .snakemake/
-resources/tcga/
-results/tcga/
-logs/tcga/
-dist/
 *.egg-info/
-
+dist/
 results/
+logs/
+
+# Re-downloadable large source data; small manifests/provenance stay visible.
+resources/tcga/raw/
+resources/subtypes/ball/raw/*.gz
+resources/subtypes/medulloblastoma/*.gz
+resources/paper/original_tcga_brca11/raw/
+resources/paper/original_tcga_brca11_verified.zip
+
+# Reproduction code belongs in reproduction/ and scripts/, never ignored results/.

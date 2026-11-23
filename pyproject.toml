@@ -4,22 +4,17 @@ build-backend = "hatchling.build"
 
 [project]
 name = "greenberg-clustering"
-version = "0.1.0"
+version = "0.3.0"
 description = "Independent implementation of Greenberg et al. (NeurIPS 2018) cluster-trellis inference"
-readme = "README.md"
+readme = "LIBRARY.md"
 requires-python = ">=3.11"
 dependencies = ["numpy>=1.24", "scipy>=1.10"]
 
 [project.optional-dependencies]
-evaluation = ["matplotlib>=3.8", "scikit-learn>=1.4", "pandas>=2.2", "PyYAML>=6"]
-workflow = ["snakemake>=9,<10", "requests>=2.32", "pandas>=2.2", "PyYAML>=6", "scikit-learn>=1.4", "matplotlib>=3.8"]
 test = ["pytest>=8"]
-
-[project.scripts]
-greenberg-evaluate = "greenberg_clustering.evaluation:main"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/greenberg_clustering"]
 
 [tool.hatch.build.targets.sdist]
-include = ["src/greenberg_clustering", "pyproject.toml", "README.md"]
+include = ["src/greenberg_clustering", "pyproject.toml", "LIBRARY.md"]

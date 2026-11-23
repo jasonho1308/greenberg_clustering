@@ -1,0 +1,12 @@
+paper_label,TCGA_case_id,TCGA_sample_id,PAM50_reference,PanCancerAtlas_SUBTYPE_raw,Xena_PAM50Call_RNAseq_raw,reference_source,source_citation_id,evidence_note
+a8f5,TCGA-B6-A402,TCGA-B6-A402-01A,Basal-like,,,"Regondi et al. 2021, supplement p.8 Section S0.3",5,"Blank in PanCancer Atlas and Xena PAM50; separately published PAM50 basal-like sample list, exact vial match. Cross-study reference, not an imputed label."
+6a88,TCGA-BH-A0BW,TCGA-BH-A0BW-01A,Basal-like,BRCA_Basal,Basal,"cBioPortal TCGA PanCancer Atlas 2018, SUBTYPE",1,Exact patient and primary-sample-type match; vial cross-checked in Xena.
+7b57,TCGA-S3-AA14,TCGA-S3-AA14-01A,Luminal A,BRCA_LumA,,"cBioPortal TCGA PanCancer Atlas 2018, SUBTYPE",1,Exact patient and primary-sample-type match; vial cross-checked in Xena.
+73ac,TCGA-E2-A15O,TCGA-E2-A15O-01A,Luminal A,BRCA_LumA,LumA,"cBioPortal TCGA PanCancer Atlas 2018, SUBTYPE",1,Exact patient and primary-sample-type match; vial cross-checked in Xena.
+28a2,TCGA-A2-A259,TCGA-A2-A259-01A,Luminal A,BRCA_LumA,LumA,"cBioPortal TCGA PanCancer Atlas 2018, SUBTYPE",1,Exact patient and primary-sample-type match; vial cross-checked in Xena.
+c532,TCGA-A2-A3XZ,TCGA-A2-A3XZ-01A,HER2-enriched,BRCA_Her2,,"cBioPortal TCGA PanCancer Atlas 2018, SUBTYPE",1,Exact patient and primary-sample-type match; vial cross-checked in Xena.
+200e,TCGA-BH-A0B0,TCGA-BH-A0B0-01A,Luminal A,BRCA_LumA,LumA,"cBioPortal TCGA PanCancer Atlas 2018, SUBTYPE",1,Exact patient and primary-sample-type match; vial cross-checked in Xena.
+62da,TCGA-A2-A0YF,TCGA-A2-A0YF-01A,Luminal A,BRCA_LumA,LumA,"cBioPortal TCGA PanCancer Atlas 2018, SUBTYPE",1,Exact patient and primary-sample-type match; vial cross-checked in Xena.
+0232,TCGA-BH-A0AV,TCGA-BH-A0AV-01A,Basal-like,BRCA_Basal,Basal,"cBioPortal TCGA PanCancer Atlas 2018, SUBTYPE",1,Exact patient and primary-sample-type match; vial cross-checked in Xena.
+74ca,TCGA-BH-A209,TCGA-BH-A209-01A,Luminal B,BRCA_LumB,LumB,"cBioPortal TCGA PanCancer Atlas 2018, SUBTYPE",1,Exact patient and primary-sample-type match; vial cross-checked in Xena.
+d6fa,TCGA-GM-A2DO,TCGA-GM-A2DO-01A,Luminal B,BRCA_LumB,LumB,"cBioPortal TCGA PanCancer Atlas 2018, SUBTYPE",1,Exact patient and primary-sample-type match; vial cross-checked in Xena.

@@ -1,0 +1,43 @@
+# Retained figures numbered 1–8 in the final selected order.
+# Numbers are strings, independent of original-paper figure numbers.
+figures:
+  "1":
+    output: results/paper/figure_1.png
+    script: scripts/figures/figure_1.py
+    rule: figure_1
+    scope: Exact log marginals recomputed from recovered published scores
+  "2":
+    output: results/paper/figure_2.png
+    script: scripts/figures/figure_2.py
+    rule: figure_2
+    scope: Digitized published reference only, not a new approximation run
+  "3":
+    output: results/paper/figure_3.png
+    script: scripts/figures/figure_3.py
+    rule: figure_3
+    scope: Published pairwise input scores
+  "4":
+    output: results/paper/figure_4.png
+    script: scripts/figures/figure_4.py
+    rule: figure_4
+    scope: Exact log marginals recomputed by the library
+  "5":
+    output: results/paper/figure_5.png
+    script: scripts/figures/figure_5.py
+    rule: figure_5
+    scope: Original historical BRCA-11, average-tree comparison with source subtype annotations
+  "6":
+    output: results/paper/figure_6.png
+    script: scripts/figures/figure_6.py
+    rule: figure_6
+    scope: Published B-ALL coordinates, subgroup labels and ex vivo assay data
+  "7":
+    output: results/paper/figure_7.png
+    script: scripts/figures/figure_7.py
+    rule: figure_7
+    scope: All 194 B-ALL cases, average-tree restriction, label-conditioned source gene panel
+  "8":
+    output: results/paper/figure_8.png
+    script: scripts/figures/figure_8.py
+    rule: figure_8
+    scope: Frozen matched-18 design, unrestricted exact versus average-tree comparison

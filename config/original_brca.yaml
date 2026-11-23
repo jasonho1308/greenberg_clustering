@@ -1,0 +1,6 @@
+# Recovered original TCGA-BRCA 11-sample experiment; no rescaling or downloads.
+top_genes: 3000
+epsilon: 1.0e-16
+log_base: 2
+graph_neighbors: 3
+baseline_seed: 3353

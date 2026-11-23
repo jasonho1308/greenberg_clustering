@@ -1,0 +1,27 @@
+{
+  "filename": "GSE37418_family.soft.gz",
+  "requested_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE37nnn/GSE37418/soft/GSE37418_family.soft.gz",
+  "final_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE37nnn/GSE37418/soft/GSE37418_family.soft.gz",
+  "retrieved_utc": "2026-11-10T12:17:05.267557+00:00",
+  "http_status": 200,
+  "headers": {
+    "Date": "Tue, 10 Nov 2026 12:16:59 GMT",
+    "Server": "Apache",
+    "Last-Modified": "Sun, 04 Oct 2026 08:02:06 GMT",
+    "Accept-Ranges": "bytes",
+    "Content-Length": "42772336",
+    "Cache-Control": "public, max-age=86400",
+    "Expires": "Tue, 17 Nov 2026 12:16:59 GMT",
+    "Strict-Transport-Security": "max-age=31536000; includeSubDomains; preload",
+    "Access-Control-Allow-Origin": "*",
+    "Access-Control-Allow-Methods": "GET,POST,PUT,OPTIONS",
+    "Access-Control-Allow-Headers": "RANGE, Cache-control, If-None-Match, Content-Type",
+    "Access-Control-Expose-Headers": "Content-Length, Content-Range, Content-Type",
+    "Keep-Alive": "timeout=5, max=1000",
+    "Connection": "Keep-Alive",
+    "Content-Type": "application/x-gzip"
+  },
+  "bytes": 42772336,
+  "sha256": "396e4c7c3e6ea66d50b09f201aef9337cc8b398dcdb2b51886c56de708e1ccd6",
+  "tls_verification": true
+}

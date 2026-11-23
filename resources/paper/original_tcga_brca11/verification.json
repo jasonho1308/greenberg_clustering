@@ -1,0 +1,150 @@
+{
+  "independently_verified": true,
+  "raw_expression_shape": [
+    11,
+    60483
+  ],
+  "selected_log2_expression_shape": [
+    11,
+    3000
+  ],
+  "labels": [
+    "a8f5",
+    "6a88",
+    "7b57",
+    "73ac",
+    "28a2",
+    "c532",
+    "200e",
+    "62da",
+    "0232",
+    "74ca",
+    "d6fa"
+  ],
+  "verified_files": [
+    {
+      "label": "a8f5",
+      "file_id": "a8f565dd-e9d3-4759-9aed-0cfb20350d05",
+      "filename": "379553b2-13c2-4543-a9c3-9616fc249730.FPKM-UQ.txt.gz",
+      "md5_verified": true,
+      "size_verified": true,
+      "sha256": "0b9e9963ede6b79b973553ebe771b8abf7646507f7f55106b15f11a36be5463e"
+    },
+    {
+      "label": "6a88",
+      "file_id": "6a884cc7-a1a7-48b2-aa41-c88bfbb4d651",
+      "filename": "04268bf5-f4de-4c02-bd76-a64ac21b6136.FPKM-UQ.txt.gz",
+      "md5_verified": true,
+      "size_verified": true,
+      "sha256": "1793df851808330dc4a4e83c8ae6c1f77bf9003bb80a5035cee110daa8abe7b4"
+    },
+    {
+      "label": "7b57",
+      "file_id": "7b571209-390a-40fb-a6dd-c05bff145005",
+      "filename": "a1e80ada-950c-439a-a360-f99c02ccec93.FPKM-UQ.txt.gz",
+      "md5_verified": true,
+      "size_verified": true,
+      "sha256": "ab56ef36f2450e2b821d4db346f4ba7f54d8521c6a699d860800c80decb6266e"
+    },
+    {
+      "label": "73ac",
+      "file_id": "73ac5334-b388-4375-9c29-2a7422c40c0d",
+      "filename": "ea8498cf-e0d1-4c68-8459-36aeeca9dd53.FPKM-UQ.txt.gz",
+      "md5_verified": true,
+      "size_verified": true,
+      "sha256": "b2741e041017dbc39cc26e8f1e6895108999ef4658c2d84ceefa03a1fda25dc4"
+    },
+    {
+      "label": "28a2",
+      "file_id": "28a2068c-0221-408e-a499-0bafb6dfc243",
+      "filename": "08be86a0-bf15-4e7a-8ffd-1848ab648f9e.FPKM-UQ.txt.gz",
+      "md5_verified": true,
+      "size_verified": true,
+      "sha256": "b39fe216d52a2fa7c5eb3a8d12e55fc3584cfb826744d90f36dfe2fa1feb3b24"
+    },
+    {
+      "label": "c532",
+      "file_id": "c5324bf8-c14a-4059-8213-9e606cafa006",
+      "filename": "d827a931-364f-4e8f-8a50-d600f619be5f.FPKM-UQ.txt.gz",
+      "md5_verified": true,
+      "size_verified": true,
+      "sha256": "d5c3278c50f37f58e977c45b74fb362ca04b756e9af745ae601341ad4e4e6315"
+    },
+    {
+      "label": "200e",
+      "file_id": "200ef967-651f-41fd-b14b-011d997e8ae3",
+      "filename": "03d7d46d-fc0b-41ad-9086-414355a432af.FPKM-UQ.txt.gz",
+      "md5_verified": true,
+      "size_verified": true,
+      "sha256": "387cf9908bcf89c59a42f74fdac071618fdf77f4a3856ea02d68d455a3405fa2"
+    },
+    {
+      "label": "62da",
+      "file_id": "62daeaed-c4c2-43c4-bea2-53801aba4cd8",
+      "filename": "b0ae2bb5-9b1b-47a3-abc7-76c02bf8a229.FPKM-UQ.txt.gz",
+      "md5_verified": true,
+      "size_verified": true,
+      "sha256": "cbf188592a912c3afc0243122b2191b07a453b41d320a7ae7c461fcca4c2a947"
+    },
+    {
+      "label": "0232",
+      "file_id": "0232bed6-7ff1-467c-88a2-482836ecde3e",
+      "filename": "470d1bf7-55b9-4c8c-a3f3-f7ad6c1a4c77.FPKM-UQ.txt.gz",
+      "md5_verified": true,
+      "size_verified": true,
+      "sha256": "a13e398ce2cf3de56ab9b2ae37a97924fc8a3ad010158441a1e4e4e82fbae0a6"
+    },
+    {
+      "label": "74ca",
+      "file_id": "74ca08cc-429a-4b79-8f40-807959b3b98b",
+      "filename": "0d6bb28b-f5d1-4847-9aa9-bd58af1a7198.FPKM-UQ.txt.gz",
+      "md5_verified": true,
+      "size_verified": true,
+      "sha256": "3d6c9e62c4ffdeb5132cf25c0332316ca321bb109076dd3b5b7cbce02a090793"
+    },
+    {
+      "label": "d6fa",
+      "file_id": "d6fa68ac-d63a-4722-aca0-7fb25534460c",
+      "filename": "7487d66f-3ca5-4df9-ac9e-88f0af7838c3.FPKM-UQ.txt.gz",
+      "md5_verified": true,
+      "size_verified": true,
+      "sha256": "547e1d5575ffe4efee8892cadd97cf37743ef4e8d813821c6dd3e00a5cd11b16"
+    }
+  ],
+  "preprocessing": {
+    "top_genes": 3000,
+    "variance_ddof": 0,
+    "epsilon": 1e-16,
+    "log_base": 2,
+    "score": "negative Euclidean distance, centered over 55 unique off-diagonal pairs",
+    "parameter_provenance": "empirically recovered by comparison, not author code"
+  },
+  "n_pairs_checked": 55,
+  "pairwise_score_RMSE": 5.733034364494669e-05,
+  "pairwise_score_max_abs_error": 0.00010735643036241527,
+  "one_decimal_score_matches": 55,
+  "MAP_clusters": [
+    [
+      "a8f5"
+    ],
+    [
+      "6a88",
+      "0232"
+    ],
+    [
+      "7b57",
+      "73ac",
+      "28a2",
+      "c532",
+      "200e",
+      "62da",
+      "74ca",
+      "d6fa"
+    ]
+  ],
+  "MAP_matches_supplement_section_P": true,
+  "log_partition": 1598.2642599031722,
+  "max_log_pair_error_vs_pdf_vector": 0.0006746463463969121,
+  "existing_project_graphs_updated": false,
+  "manifest_url": "https://raw.githubusercontent.com/NCI-GDC/gdc-docs/c56f810eb575c099722f46debc61760a2b653649/docs/Data/Release_Notes/GCv36_Manifests/TCGA-BRCA.tsv"
+}

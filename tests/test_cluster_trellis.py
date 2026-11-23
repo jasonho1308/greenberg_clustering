@@ -334,41 +334,29 @@ def test_dense_constructor_copies_supplied_array():
 
 @pytest.mark.parametrize("n", [0, 1, 2, 4, 6])
 @pytest.mark.parametrize("temperature", [0.2, 1.0, 3.7])
-def test_correlation_objective_matches_explicit_within_minus_across(n, temperature):
+def test_correlation_energy_matches_explicit_within_sum(n, temperature):
     rng = np.random.default_rng(903 + n)
     scores = rng.normal(size=(n, n))
     scores = (scores + scores.T) / 2
     np.fill_diagonal(scores, 0)
     energies = correlation_log_energies(scores, temperature=temperature)
-    within_energies = correlation_log_energies(scores, temperature=temperature, objective="within")
     assert energies.shape == (1 << n,)
-    assert energies[0] == within_energies[0] == NEG_INF
+    assert energies[0] == NEG_INF
     for block in range(1, 1 << n):
-        inside = math.fsum(scores[i, j] for i in range(n) for j in range(i + 1, n)
+        inside = math.fsum(scores[i,j] for i in range(n) for j in range(i+1,n)
                            if block & (1 << i) and block & (1 << j))
-        cut = math.fsum(scores[i, j] for i in range(n) for j in range(i + 1, n)
-                        if bool(block & (1 << i)) != bool(block & (1 << j)))
-        assert energies[block] == pytest.approx((inside - cut / 2) / temperature)
-        assert within_energies[block] == pytest.approx(inside / temperature)
+        assert energies[block] == pytest.approx(inside / temperature)
     explicit_values = []
     for partition in partitions((1 << n) - 1):
-        labels = {i: index for index, block in enumerate(partition)
+        labels = {i:k for k,block in enumerate(partition)
                   for i in range(n) if block & (1 << i)}
-        within = math.fsum(scores[i, j] for i in range(n) for j in range(i + 1, n)
-                           if labels[i] == labels[j])
-        across = math.fsum(scores[i, j] for i in range(n) for j in range(i + 1, n)
-                           if labels[i] != labels[j])
-        explicit = (within - across) / temperature
-        assert math.fsum(energies[c] for c in partition) == pytest.approx(explicit, abs=1e-12)
+        explicit = math.fsum(scores[i,j] for i in range(n) for j in range(i+1,n)
+                             if labels[i] == labels[j]) / temperature
+        assert math.fsum(energies[c] for c in partition) == pytest.approx(explicit,abs=1e-12)
         explicit_values.append(explicit)
-    default = ClusterTrellis.from_pairwise(scores, temperature=temperature)
-    assert default.log_partition == pytest.approx(logsum(explicit_values), abs=1e-11)
-    # within-minus-across = 2 * within - total: both the constant and T/2 matter.
-    half_temperature = ClusterTrellis.from_pairwise(scores, temperature=temperature / 2, objective="within")
-    total = math.fsum(scores[i, j] for i in range(n) for j in range(i + 1, n))
-    assert default.log_partition == pytest.approx(half_temperature.log_partition - total / temperature)
-    for partition in partitions((1 << n) - 1):
-        assert default.log_probability(partition) == pytest.approx(half_temperature.log_probability(partition))
+    model = ClusterTrellis.from_pairwise(scores, temperature=temperature)
+    assert model.log_partition == pytest.approx(logsum(explicit_values),abs=1e-11)
+    assert_distribution(model,energies)
 
 
 @pytest.mark.parametrize("scores", [np.zeros(3), np.zeros((2, 3)), [[1]], [[0, 1], [2, 0]],
@@ -384,18 +372,20 @@ def test_correlation_temperature_validation(temperature):
         correlation_log_energies(np.zeros((2, 2)), temperature=temperature)
 
 
-def test_correlation_unknown_objective_rejected():
-    with pytest.raises(ValueError):
-        correlation_log_energies(np.zeros((2, 2)), objective="across")
+@pytest.mark.parametrize("objective", ["within", "within-minus-across", "across"])
+def test_pairwise_objective_selector_is_removed(objective):
+    scores = np.zeros((2,2))
+    for function in (correlation_log_energies, ClusterTrellis.from_pairwise):
+        with pytest.raises(TypeError,match="objective"):
+            function(scores,objective=objective)
 
 
-def test_correlation_is_not_same_temperature_within_only():
-    scores = np.array([[0, 2], [2, 0]])
-    default = ClusterTrellis.from_pairwise(scores, temperature=2)
-    within = ClusterTrellis.from_pairwise(scores, temperature=2, objective="within")
-    assert default.log_probability((3,)) == pytest.approx(1 - logsum([1, -1]))
-    assert within.log_probability((3,)) == pytest.approx(1 - logsum([1, 0]))
-    assert default.log_probability((3,)) != pytest.approx(within.log_probability((3,)))
+def test_temperature_scales_within_energy_only():
+    scores = np.array([[0.,2.],[2.,0.]])
+    model = ClusterTrellis.from_pairwise(scores,temperature=2)
+    assert model.log_energy(1) == model.log_energy(2) == 0
+    assert model.log_energy(3) == 1
+    assert model.log_probability((3,)) == pytest.approx(1-logsum([1,0]))
 
 
 @pytest.mark.parametrize("atoms", [(1, 2, 4, 8), (3, 12, 48), (5, 10), (15,)])

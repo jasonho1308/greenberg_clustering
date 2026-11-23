@@ -12,6 +12,9 @@ from .core import (
     indices,
 )
 
-__version__ = "0.1.0"
+from .paper_model import fit_paper, preprocess_expression, perturb_and_map
+
+__version__ = "0.3.0"
 __all__ = ["ClusterTrellis", "MAPResult", "TreeTrellis", "bitmask",
-           "correlation_log_energies", "indices", "__version__"]
+           "correlation_log_energies", "indices", "fit_paper", "preprocess_expression",
+           "perturb_and_map", "__version__"]

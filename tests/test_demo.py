@@ -9,11 +9,11 @@ from demo import expression_affinities, load_matrix, main
 
 def check_artifacts(folder, n):
     expected = {"summary.json", "scores.csv", "pairwise_exact.csv", "pairwise_sparse.csv",
-                "pairwise_tree.csv", "uncertainty.png"}
+                "pairwise_tree.csv"}
     assert {p.name for p in folder.iterdir()} == expected
     summary = json.loads((folder / "summary.json").read_text())
     assert summary["n_items"] == n
-    assert (folder / "uncertainty.png").read_bytes()[:8] == b"\x89PNG\r\n\x1a\n"
+    assert not list(folder.glob("*.png"))  # Numerical demo no longer generates an unselected plot.
     for name in ["exact", "sparse", "tree"]:
         pairs = np.loadtxt(folder / f"pairwise_{name}.csv", delimiter=",", ndmin=2)
         assert pairs.shape == (n, n)
@@ -69,7 +69,7 @@ def test_expression_preprocessing_order_and_centering():
     actual = expression_affinities(x, top_genes=1, epsilon=0.1)
     # Feature 2 has greatest variance BEFORE logging; feature 0 is constant.
     log_values = np.log(x[:, 2] + 0.1)
-    pair_values = np.array([np.exp(-abs(log_values[i] - log_values[j]))
+    pair_values = np.array([-abs(log_values[i] - log_values[j])
                             for i, j in [(0, 1), (0, 2), (1, 2)]])
     expected = pair_values - pair_values.mean()
     np.testing.assert_allclose(actual[np.triu_indices(3, 1)], expected, atol=1e-15)
@@ -102,3 +102,12 @@ def test_reject_invalid_score_matrix_without_output(tmp_path):
     with pytest.raises(ValueError, match="symmetric"):
         main(["--scores", str(source), "--output-dir", str(tmp_path / "unused")])
     assert not (tmp_path / "unused").exists()
+
+
+@pytest.mark.parametrize("objective", ["within", "within-minus-across"])
+def test_objective_cli_selector_removed(tmp_path, objective):
+    output = tmp_path / "unused"
+    with pytest.raises(SystemExit) as error:
+        main(["--objective", objective, "--output-dir", str(output)])
+    assert error.value.code == 2
+    assert not output.exists()

@@ -1,0 +1,45 @@
+{
+  "title": "Official supplementary appendix to Greenberg et al., NeurIPS 2018",
+  "zip_sha256": "3cfc23f0558c2a00def9b71c9deb5c200a64ef14501e29241bfd503345c6b7db",
+  "pdf_sha256": "6f0e99f6275aefa1f405a3a392ca09706331332e5a711105a62dd7bf6c04fc91",
+  "zip_bytes": 689223,
+  "pdf_bytes": 689091,
+  "both_official_mirrors_identical": true,
+  "retrieval": [
+    {
+      "url": "https://papers.nips.cc/paper_files/paper/2018/file/29c4a0e4ef7d1969a94a5f4aadd20690-Supplemental.zip",
+      "status": 200,
+      "bytes": 689223,
+      "path": "/Users/jason/.hermes/profiles/study/cache/scratch/paper-spec-audit/0-download.zip",
+      "type": "application/zip"
+    },
+    {
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2018/file/29c4a0e4ef7d1969a94a5f4aadd20690-Supplemental.zip",
+      "status": 200,
+      "bytes": 689223,
+      "path": "/Users/jason/.hermes/profiles/study/cache/scratch/paper-spec-audit/1-download.zip",
+      "type": "application/zip"
+    },
+    {
+      "url": "https://api.openreview.net/notes?id=Hk-oqv-_WS",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "url": "https://openreview.net/attachment?id=Hk-oqv-_WS&name=supplementary_material",
+      "error": "HTTP Error 403: Forbidden"
+    }
+  ],
+  "confirmed_model": {
+    "location": "Appendix B/B.1, printed pp.12\u201313",
+    "log_cluster_energy": "sum of w_uv over u<v in the cluster",
+    "singleton_log_energy": 0,
+    "temperature_in_original_equation": 1
+  },
+  "energy_construction": "Appendix B.1 Fact 7 / Algorithm 3, implemented in log space",
+  "unresolved": [
+    "Original expression matrix and full patient IDs",
+    "Exact original offset and log base",
+    "Full original Figure 3 stochastic numerical settings",
+    "Explicit original distance-to-score equation; centered negative distances remain the figure-supported preprocessing interpretation"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "file_id": "996511b1-d236-4060-a307-81557721cfe5",
+  "url": "https://api.gdc.cancer.gov/data/996511b1-d236-4060-a307-81557721cfe5",
+  "verified_utc": "2026-11-09T15:03:11.580600+00:00",
+  "cached": false,
+  "bytes": 4240211,
+  "expected_md5": "50f854006f825c9aa6c14439c9e272fa",
+  "observed_md5": "50f854006f825c9aa6c14439c9e272fa",
+  "sha256": "88c979bd4886ee56d321f519be58800bdc47527806fbb13bdace2365baed5783",
+  "headers": {
+    "Date": "Mon, 09 Nov 2026 15:03:08 GMT",
+    "Server": "Apache",
+    "Content-Length": "4240211",
+    "Content-MD5": "50f854006f825c9aa6c14439c9e272fa",
+    "Accept-Ranges": "bytes",
+    "Content-Disposition": "attachment; filename=21e626a0-d885-475a-9ce0-51d00300cd7e.rna_seq.augmented_star_gene_counts.tsv",
+    "Access-Control-Allow-Origin": "*",
+    "Access-Control-Expose-Headers": "Content-Disposition",
+    "Keep-Alive": "timeout=5, max=100",
+    "Connection": "Keep-Alive",
+    "Content-Type": "application/octet-stream",
+    "X-Frame-Options": "SAMEORIGIN",
+    "Strict-Transport-Security": "max-age=63072001; includeSubdomains; preload"
+  }
+}

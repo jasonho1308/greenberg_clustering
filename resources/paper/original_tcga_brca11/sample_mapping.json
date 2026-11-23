@@ -1,0 +1,431 @@
+[
+  {
+    "label": "a8f5",
+    "subset": "eligible_htseq_uq",
+    "field": "id",
+    "hypothesis": "literal_prefix",
+    "case_submitter_id": "TCGA-B6-A402",
+    "eligible": true,
+    "id": "a8f565dd-e9d3-4759-9aed-0cfb20350d05",
+    "filename": "379553b2-13c2-4543-a9c3-9616fc249730.FPKM-UQ.txt.gz",
+    "md5": "a6d16002962612fa04be9798c5fbed97",
+    "size": "542206",
+    "project_id": "TCGA-BRCA",
+    "case_ids": "75b3fe55-1a63-426e-867e-2ef52f54778d",
+    "aliquot_ids": "976a1b88-ed7a-493a-8ac9-3d504edfbc76",
+    "data_category": "Transcriptome Profiling",
+    "data_type": "Gene Expression Quantification",
+    "experimental_strategy": "RNA-Seq",
+    "workflow_type": "HTSeq - FPKM-UQ",
+    "new_id": "NA",
+    "new_md5": "NA",
+    "new_size": "NA",
+    "sample_id": "6961fffe-50b4-4296-8390-196b6070f739",
+    "sample_submitter_id": "TCGA-B6-A402-01A",
+    "sample_type": "Primary Tumor",
+    "aliquot_submitter_id": "TCGA-B6-A402-01A-11R-A239-07",
+    "demographic": {
+      "race": "black or african american",
+      "sex_at_birth": "female"
+    },
+    "diagnoses": [
+      {
+        "primary_diagnosis": "Infiltrating duct carcinoma, NOS",
+        "diagnosis_is_primary_disease": false
+      },
+      {
+        "primary_diagnosis": "Infiltrating duct carcinoma, NOS",
+        "ajcc_pathologic_stage": "Stage I",
+        "diagnosis_is_primary_disease": true
+      },
+      {
+        "primary_diagnosis": "Infiltrating duct carcinoma, NOS",
+        "diagnosis_is_primary_disease": false
+      }
+    ]
+  },
+  {
+    "label": "6a88",
+    "subset": "eligible_htseq_uq",
+    "field": "id",
+    "hypothesis": "literal_prefix",
+    "case_submitter_id": "TCGA-BH-A0BW",
+    "eligible": true,
+    "id": "6a884cc7-a1a7-48b2-aa41-c88bfbb4d651",
+    "filename": "04268bf5-f4de-4c02-bd76-a64ac21b6136.FPKM-UQ.txt.gz",
+    "md5": "8853406cb4b0325757ea87100e24f4a7",
+    "size": "532245",
+    "project_id": "TCGA-BRCA",
+    "case_ids": "5d1d00c6-fcae-479e-ae1e-de76efd41d98",
+    "aliquot_ids": "7e84df9f-1da5-4add-a5e8-a9d9d8af409c",
+    "data_category": "Transcriptome Profiling",
+    "data_type": "Gene Expression Quantification",
+    "experimental_strategy": "RNA-Seq",
+    "workflow_type": "HTSeq - FPKM-UQ",
+    "new_id": "NA",
+    "new_md5": "NA",
+    "new_size": "NA",
+    "sample_id": "dbeeddc1-d149-46f7-91ff-d057f8c6bffb",
+    "sample_submitter_id": "TCGA-BH-A0BW-01A",
+    "sample_type": "Primary Tumor",
+    "aliquot_submitter_id": "TCGA-BH-A0BW-01A-11R-A115-07",
+    "demographic": {
+      "race": "black or african american",
+      "sex_at_birth": "female"
+    },
+    "diagnoses": [
+      {
+        "primary_diagnosis": "Infiltrating duct carcinoma, NOS",
+        "ajcc_pathologic_stage": "Stage I",
+        "diagnosis_is_primary_disease": true
+      }
+    ]
+  },
+  {
+    "label": "7b57",
+    "subset": "eligible_htseq_uq",
+    "field": "id",
+    "hypothesis": "literal_prefix",
+    "case_submitter_id": "TCGA-S3-AA14",
+    "eligible": true,
+    "id": "7b571209-390a-40fb-a6dd-c05bff145005",
+    "filename": "a1e80ada-950c-439a-a360-f99c02ccec93.FPKM-UQ.txt.gz",
+    "md5": "59413b6a0bbfad48726e8b97c5e188ba",
+    "size": "517211",
+    "project_id": "TCGA-BRCA",
+    "case_ids": "929acc67-b8bf-4f65-9110-380e44ab66b7",
+    "aliquot_ids": "eb8b259a-b2b3-4fb1-b9d3-b41480642da7",
+    "data_category": "Transcriptome Profiling",
+    "data_type": "Gene Expression Quantification",
+    "experimental_strategy": "RNA-Seq",
+    "workflow_type": "HTSeq - FPKM-UQ",
+    "new_id": "NA",
+    "new_md5": "NA",
+    "new_size": "NA",
+    "sample_id": "a1953616-e244-4a52-b283-2e39d58f2c9a",
+    "sample_submitter_id": "TCGA-S3-AA14-01A",
+    "sample_type": "Primary Tumor",
+    "aliquot_submitter_id": "TCGA-S3-AA14-01A-11R-A41B-07",
+    "demographic": {
+      "race": "black or african american",
+      "sex_at_birth": "female"
+    },
+    "diagnoses": [
+      {
+        "primary_diagnosis": "Infiltrating duct carcinoma, NOS",
+        "ajcc_pathologic_stage": "Stage I",
+        "diagnosis_is_primary_disease": true
+      }
+    ]
+  },
+  {
+    "label": "73ac",
+    "subset": "eligible_htseq_uq",
+    "field": "id",
+    "hypothesis": "literal_prefix",
+    "case_submitter_id": "TCGA-E2-A15O",
+    "eligible": true,
+    "id": "73ac5334-b388-4375-9c29-2a7422c40c0d",
+    "filename": "ea8498cf-e0d1-4c68-8459-36aeeca9dd53.FPKM-UQ.txt.gz",
+    "md5": "e6d6ae17f37f18afbfe5ce783775fe5e",
+    "size": "522502",
+    "project_id": "TCGA-BRCA",
+    "case_ids": "eafa45a4-2fd1-4fa3-860c-9d52ed382b7d",
+    "aliquot_ids": "4a28ecf3-c70e-42d0-918b-866d11804c13",
+    "data_category": "Transcriptome Profiling",
+    "data_type": "Gene Expression Quantification",
+    "experimental_strategy": "RNA-Seq",
+    "workflow_type": "HTSeq - FPKM-UQ",
+    "new_id": "NA",
+    "new_md5": "NA",
+    "new_size": "NA",
+    "sample_id": "cd17957d-1e5c-4874-8070-890c1d692a0b",
+    "sample_submitter_id": "TCGA-E2-A15O-01A",
+    "sample_type": "Primary Tumor",
+    "aliquot_submitter_id": "TCGA-E2-A15O-01A-11R-A115-07",
+    "demographic": {
+      "race": "black or african american",
+      "sex_at_birth": "female"
+    },
+    "diagnoses": [
+      {
+        "primary_diagnosis": "Not Reported",
+        "ajcc_pathologic_stage": "Stage IIA",
+        "diagnosis_is_primary_disease": false
+      },
+      {
+        "primary_diagnosis": "Infiltrating duct carcinoma, NOS",
+        "ajcc_pathologic_stage": "Stage I",
+        "diagnosis_is_primary_disease": true
+      },
+      {
+        "primary_diagnosis": "Infiltrating duct carcinoma, NOS",
+        "diagnosis_is_primary_disease": false
+      }
+    ]
+  },
+  {
+    "label": "28a2",
+    "subset": "eligible_htseq_uq",
+    "field": "id",
+    "hypothesis": "literal_prefix",
+    "case_submitter_id": "TCGA-A2-A259",
+    "eligible": true,
+    "id": "28a2068c-0221-408e-a499-0bafb6dfc243",
+    "filename": "08be86a0-bf15-4e7a-8ffd-1848ab648f9e.FPKM-UQ.txt.gz",
+    "md5": "02420506adaacabc2660a6ea87569aa8",
+    "size": "532364",
+    "project_id": "TCGA-BRCA",
+    "case_ids": "3fc3755d-a3f8-4e2c-813f-ff124f2a75c1",
+    "aliquot_ids": "7157ccb4-b4f6-41ba-9f9c-da862b749a57",
+    "data_category": "Transcriptome Profiling",
+    "data_type": "Gene Expression Quantification",
+    "experimental_strategy": "RNA-Seq",
+    "workflow_type": "HTSeq - FPKM-UQ",
+    "new_id": "NA",
+    "new_md5": "NA",
+    "new_size": "NA",
+    "sample_id": "eb2de640-6c2a-4c8a-87c3-80f9fbdc3d9b",
+    "sample_submitter_id": "TCGA-A2-A259-01A",
+    "sample_type": "Primary Tumor",
+    "aliquot_submitter_id": "TCGA-A2-A259-01A-11R-A16F-07",
+    "demographic": {
+      "race": "black or african american",
+      "sex_at_birth": "female"
+    },
+    "diagnoses": [
+      {
+        "primary_diagnosis": "Infiltrating duct carcinoma, NOS",
+        "ajcc_pathologic_stage": "Stage I",
+        "diagnosis_is_primary_disease": true
+      }
+    ]
+  },
+  {
+    "label": "c532",
+    "subset": "eligible_htseq_uq",
+    "field": "id",
+    "hypothesis": "literal_prefix",
+    "case_submitter_id": "TCGA-A2-A3XZ",
+    "eligible": true,
+    "id": "c5324bf8-c14a-4059-8213-9e606cafa006",
+    "filename": "d827a931-364f-4e8f-8a50-d600f619be5f.FPKM-UQ.txt.gz",
+    "md5": "f7b3d7cfcd97089579a4ae79c6009e6f",
+    "size": "529342",
+    "project_id": "TCGA-BRCA",
+    "case_ids": "fe7f74b8-20f4-4471-91dc-4cca8c68e5c0",
+    "aliquot_ids": "176b2422-3599-41c5-be62-ae6e28d60b90",
+    "data_category": "Transcriptome Profiling",
+    "data_type": "Gene Expression Quantification",
+    "experimental_strategy": "RNA-Seq",
+    "workflow_type": "HTSeq - FPKM-UQ",
+    "new_id": "NA",
+    "new_md5": "NA",
+    "new_size": "NA",
+    "sample_id": "6b746708-f6ef-45cd-b877-afa1949d1d78",
+    "sample_submitter_id": "TCGA-A2-A3XZ-01A",
+    "sample_type": "Primary Tumor",
+    "aliquot_submitter_id": "TCGA-A2-A3XZ-01A-42R-A239-07",
+    "demographic": {
+      "race": "black or african american",
+      "sex_at_birth": "female"
+    },
+    "diagnoses": [
+      {
+        "primary_diagnosis": "Infiltrating duct carcinoma, NOS",
+        "ajcc_pathologic_stage": "Stage I",
+        "diagnosis_is_primary_disease": true
+      }
+    ]
+  },
+  {
+    "label": "200e",
+    "subset": "eligible_htseq_uq",
+    "field": "id",
+    "hypothesis": "literal_prefix",
+    "case_submitter_id": "TCGA-BH-A0B0",
+    "eligible": true,
+    "id": "200ef967-651f-41fd-b14b-011d997e8ae3",
+    "filename": "03d7d46d-fc0b-41ad-9086-414355a432af.FPKM-UQ.txt.gz",
+    "md5": "fc6ff5c6e7684dc7cd2b6e0898a44bbd",
+    "size": "507645",
+    "project_id": "TCGA-BRCA",
+    "case_ids": "66af34ea-f471-4092-aff6-9ac9a5b75b11",
+    "aliquot_ids": "059c8834-efd5-447c-97c6-49fd68c09c0d",
+    "data_category": "Transcriptome Profiling",
+    "data_type": "Gene Expression Quantification",
+    "experimental_strategy": "RNA-Seq",
+    "workflow_type": "HTSeq - FPKM-UQ",
+    "new_id": "NA",
+    "new_md5": "NA",
+    "new_size": "NA",
+    "sample_id": "b25afcbc-accf-4f14-acc3-2f8bb700e5d2",
+    "sample_submitter_id": "TCGA-BH-A0B0-01A",
+    "sample_type": "Primary Tumor",
+    "aliquot_submitter_id": "TCGA-BH-A0B0-01A-21R-A115-07",
+    "demographic": {
+      "race": "black or african american",
+      "sex_at_birth": "female"
+    },
+    "diagnoses": [
+      {
+        "primary_diagnosis": "Infiltrating duct carcinoma, NOS",
+        "ajcc_pathologic_stage": "Stage I",
+        "diagnosis_is_primary_disease": true
+      }
+    ]
+  },
+  {
+    "label": "62da",
+    "subset": "eligible_htseq_uq",
+    "field": "id",
+    "hypothesis": "literal_prefix",
+    "case_submitter_id": "TCGA-A2-A0YF",
+    "eligible": true,
+    "id": "62daeaed-c4c2-43c4-bea2-53801aba4cd8",
+    "filename": "b0ae2bb5-9b1b-47a3-abc7-76c02bf8a229.FPKM-UQ.txt.gz",
+    "md5": "32ed453902ee599310c4300fad91bda6",
+    "size": "515676",
+    "project_id": "TCGA-BRCA",
+    "case_ids": "ae8c77fe-e6c8-44d5-8265-4a38c637bbef",
+    "aliquot_ids": "b3ac6331-6c8f-4165-add7-482aadf7fa68",
+    "data_category": "Transcriptome Profiling",
+    "data_type": "Gene Expression Quantification",
+    "experimental_strategy": "RNA-Seq",
+    "workflow_type": "HTSeq - FPKM-UQ",
+    "new_id": "NA",
+    "new_md5": "NA",
+    "new_size": "NA",
+    "sample_id": "2b721ce6-b620-4216-9846-c82543880bb3",
+    "sample_submitter_id": "TCGA-A2-A0YF-01A",
+    "sample_type": "Primary Tumor",
+    "aliquot_submitter_id": "TCGA-A2-A0YF-01A-21R-A109-07",
+    "demographic": {
+      "race": "black or african american",
+      "sex_at_birth": "female"
+    },
+    "diagnoses": [
+      {
+        "primary_diagnosis": "Infiltrating duct carcinoma, NOS",
+        "ajcc_pathologic_stage": "Stage I",
+        "diagnosis_is_primary_disease": true
+      }
+    ]
+  },
+  {
+    "label": "0232",
+    "subset": "eligible_htseq_uq",
+    "field": "id",
+    "hypothesis": "literal_prefix",
+    "case_submitter_id": "TCGA-BH-A0AV",
+    "eligible": true,
+    "id": "0232bed6-7ff1-467c-88a2-482836ecde3e",
+    "filename": "470d1bf7-55b9-4c8c-a3f3-f7ad6c1a4c77.FPKM-UQ.txt.gz",
+    "md5": "66e9fd6bf6deef466c1945457086ce38",
+    "size": "516302",
+    "project_id": "TCGA-BRCA",
+    "case_ids": "790ff5db-b7f3-4946-aaed-305f66b1dd6a",
+    "aliquot_ids": "afe0fbfe-18e0-4b80-a44c-7abe3c7e5c93",
+    "data_category": "Transcriptome Profiling",
+    "data_type": "Gene Expression Quantification",
+    "experimental_strategy": "RNA-Seq",
+    "workflow_type": "HTSeq - FPKM-UQ",
+    "new_id": "NA",
+    "new_md5": "NA",
+    "new_size": "NA",
+    "sample_id": "dce6cac3-6c76-4574-b7a8-c7083b12f22e",
+    "sample_submitter_id": "TCGA-BH-A0AV-01A",
+    "sample_type": "Primary Tumor",
+    "aliquot_submitter_id": "TCGA-BH-A0AV-01A-31R-A115-07",
+    "demographic": {
+      "race": "black or african american",
+      "sex_at_birth": "female"
+    },
+    "diagnoses": [
+      {
+        "primary_diagnosis": "Infiltrating duct carcinoma, NOS",
+        "ajcc_pathologic_stage": "Stage I",
+        "diagnosis_is_primary_disease": true
+      }
+    ]
+  },
+  {
+    "label": "74ca",
+    "subset": "eligible_htseq_uq",
+    "field": "id",
+    "hypothesis": "literal_prefix",
+    "case_submitter_id": "TCGA-BH-A209",
+    "eligible": true,
+    "id": "74ca08cc-429a-4b79-8f40-807959b3b98b",
+    "filename": "0d6bb28b-f5d1-4847-9aa9-bd58af1a7198.FPKM-UQ.txt.gz",
+    "md5": "aed7ab7af1849eb8108e3a855525dd36",
+    "size": "536464",
+    "project_id": "TCGA-BRCA",
+    "case_ids": "5258294f-ef5b-4091-9183-6bcc545d54b2",
+    "aliquot_ids": "9073fc5c-a281-4ed2-a66e-5235a5a55098",
+    "data_category": "Transcriptome Profiling",
+    "data_type": "Gene Expression Quantification",
+    "experimental_strategy": "RNA-Seq",
+    "workflow_type": "HTSeq - FPKM-UQ",
+    "new_id": "NA",
+    "new_md5": "NA",
+    "new_size": "NA",
+    "sample_id": "fbf64fdd-6787-4647-b0cd-860acc8abce6",
+    "sample_submitter_id": "TCGA-BH-A209-01A",
+    "sample_type": "Primary Tumor",
+    "aliquot_submitter_id": "TCGA-BH-A209-01A-11R-A157-07",
+    "demographic": {
+      "race": "black or african american",
+      "sex_at_birth": "female"
+    },
+    "diagnoses": [
+      {
+        "primary_diagnosis": "Medullary carcinoma, NOS",
+        "ajcc_pathologic_stage": "Stage I",
+        "diagnosis_is_primary_disease": true
+      }
+    ]
+  },
+  {
+    "label": "d6fa",
+    "subset": "eligible_htseq_uq",
+    "field": "id",
+    "hypothesis": "literal_prefix",
+    "case_submitter_id": "TCGA-GM-A2DO",
+    "eligible": true,
+    "id": "d6fa68ac-d63a-4722-aca0-7fb25534460c",
+    "filename": "7487d66f-3ca5-4df9-ac9e-88f0af7838c3.FPKM-UQ.txt.gz",
+    "md5": "d9bb377c01355a63b1a83c52ce48d22e",
+    "size": "508062",
+    "project_id": "TCGA-BRCA",
+    "case_ids": "5fd37868-4762-4109-9dcf-6fdbab5b645d",
+    "aliquot_ids": "9827d98e-4e2e-44cb-b0a5-f51b74ec0675",
+    "data_category": "Transcriptome Profiling",
+    "data_type": "Gene Expression Quantification",
+    "experimental_strategy": "RNA-Seq",
+    "workflow_type": "HTSeq - FPKM-UQ",
+    "new_id": "NA",
+    "new_md5": "NA",
+    "new_size": "NA",
+    "sample_id": "b0763e0d-56a7-4953-ad36-c3b218c059b3",
+    "sample_submitter_id": "TCGA-GM-A2DO-01A",
+    "sample_type": "Primary Tumor",
+    "aliquot_submitter_id": "TCGA-GM-A2DO-01A-11R-A18M-07",
+    "demographic": {
+      "race": "black or african american",
+      "sex_at_birth": "female"
+    },
+    "diagnoses": [
+      {
+        "primary_diagnosis": "Lobular carcinoma in situ, NOS",
+        "ajcc_pathologic_stage": "Stage 0",
+        "diagnosis_is_primary_disease": false
+      },
+      {
+        "primary_diagnosis": "Lobular carcinoma, NOS",
+        "ajcc_pathologic_stage": "Stage I",
+        "diagnosis_is_primary_disease": true
+      }
+    ]
+  }
+]

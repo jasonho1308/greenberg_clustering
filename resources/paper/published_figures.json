@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "title": "Published rounded values from Figures 4 and 5, Greenberg et al. (NeurIPS 2018)",
+  "source": {
+    "paper_url": "https://proceedings.neurips.cc/paper_files/paper/2018/file/29c4a0e4ef7d1969a94a5f4aadd20690-Paper.pdf",
+    "page": 8,
+    "extraction": "Manually transcribed numeric cell annotations from the original embedded raster images, PDF xrefs 267 (Figure 4) and 265 (Figure 5); mirrored entries independently checked visually.",
+    "score_precision_decimals": 1,
+    "reference_log_probability_precision_decimals": 1,
+    "data_kind": "published rounded pairwise scores, NOT original RNA-seq expression",
+    "patient_identifiers": "abbreviated labels as printed; no full TCGA/GDC identity mapping asserted"
+  },
+  "labels": ["a8f5", "6a88", "7b57", "73ac", "28a2", "c532", "200e", "62da", "0232", "74ca", "d6fa"],
+  "score_upper_rows": [
+    [-34.5, -43.6, -33.4, -11.3, -28.7, -52.8, -15.9, -32.8, -59.6, -73.3],
+    [-80.2, -65.1, -60.9, -10.7, -82.6, -56.3, 14.5, -78.0, -91.8],
+    [88.0, 75.8, 46.3, 28.1, 64.7, -102.0, 7.7, 30.9],
+    [130.4, 56.3, 44.0, 109.2, -85.7, 61.3, 35.9],
+    [73.5, 73.0, 102.6, -57.5, 78.4, 56.5],
+    [41.4, 60.4, -60.1, 20.8, 26.5],
+    [86.3, -101.9, 48.6, 6.2],
+    [-78.1, 91.1, 44.5],
+    [-94.1, -107.4],
+    [-4.7],
+    []
+  ],
+  "reference_log_pair_upper_rows": [
+    [-49.0, -318.6, -318.6, -318.6, -318.6, -318.6, -318.6, -47.3, -318.6, -269.0],
+    [-436.3, -540.0, -540.0, -350.4, -424.6, -540.0, 0.0, -395.6, -302.0],
+    [0.0, 0.0, 0.0, 0.0, 0.0, -458.1, 0.0, 0.0],
+    [0.0, 0.0, 0.0, 0.0, -625.3, 0.0, 0.0],
+    [0.0, 0.0, 0.0, -662.3, 0.0, 0.0],
+    [0.0, 0.0, -396.0, 0.0, 0.0],
+    [0.0, -443.9, 0.0, 0.0],
+    [-651.4, 0.0, 0.0],
+    [-411.8, -317.6],
+    [0.0],
+    []
+  ],
+  "limits": [
+    "Only Figure 4 scores enter inference; Figure 5 values are independent reference checks, never substituted into computed output.",
+    "Rounding the input scores can change computed log marginals; numerical deviations are reported without fitting scores to the reference.",
+    "Original expression matrix and complete patient identifiers are unavailable in the supplied notebook/PDF.",
+    "Figure 3 numerical perturbation settings are not fully specified in the main paper; a fresh simulation must be distinguished from a redraw of the published coordinates."
+  ]
+}

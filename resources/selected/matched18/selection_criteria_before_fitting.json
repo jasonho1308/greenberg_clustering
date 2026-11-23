@@ -1,0 +1,16 @@
+{
+  "n_pairs": 9,
+  "same_established_subtype": "ETV6::RUNX1 B-ALL, Li2025 discovery cohort",
+  "eligibility": "finite252-gene matrix, known C1/C2, age/sex/WBC category available, mercaptopurine measurement available",
+  "matching": "C1 versus C2; exact sex and source WBC category; absolute age difference<=1year",
+  "selection_objective": "Select9 disjoint pairs minimizing total absolute age difference, without expression or drug-response values",
+  "caliper_years": 1.0,
+  "pair_optimization": "binary minimum-cost cardinality matching, SciPy HiGHS MILP, optimality gap0",
+  "tie_handling": "retain solver optimum on original source-row ordering; do not sort/select by patient ID",
+  "labels_used_for_sampling": "C1/C2 define the balanced matched design; never model input or parameter selection",
+  "no_outcome_based_selection": true,
+  "no_expression_based_selection": true,
+  "no_random_sample_selection": true,
+  "not_representative": "matched technical illustration on clinical common support, not a population estimate; unavailable trial/batch factors cannot be matched",
+  "feature_caveat": "Released252-gene heatmap is selected for C1/C2 differential expression; label-conditioned reclustering, not unbiased discovery"
+}

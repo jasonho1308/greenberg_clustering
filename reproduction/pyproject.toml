@@ -1,0 +1,32 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "clustering-reproduction"
+version = "0.1.0"
+description = "Project-specific datasets, comparisons and selected figures using greenberg-clustering"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "greenberg-clustering>=0.3.0",
+    "matplotlib>=3.8",
+    "scikit-learn>=1.4",
+    "pandas>=2.2",
+    "PyYAML>=6",
+    "tabulate>=0.9",
+    "threadpoolctl>=3.1",
+]
+
+[project.optional-dependencies]
+workflow = ["snakemake>=9,<10"]
+
+[project.scripts]
+clustering-reproduce = "clustering_reproduction.figures.cli:main"
+clustering-evaluate = "clustering_reproduction.evaluation:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/clustering_reproduction"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src/clustering_reproduction", "pyproject.toml", "README.md"]

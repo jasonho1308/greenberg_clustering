@@ -3,14 +3,27 @@ authors = ["Ho Cheuk Hai Jason <50993239+jasonho1308@users.noreply.github.com>"]
 channels = ["conda-forge", "bioconda"]
 name = "COMP3353"
 platforms = ["osx-64"]
-version = "0.1.0"
+version = "0.3.0"
 
 [tasks]
 test = "python -m pytest -q"
+test-library-alone = "pixi run --manifest-path examples/standalone/pixi.toml smoke"
 demo = "python demo.py"
-tcga = "snakemake --cores 4 --scheduler greedy --rerun-incomplete --printshellcmds"
-tcga-fetch = "snakemake --cores 4 --scheduler greedy --rerun-incomplete tcga_downloads"
-tcga-dry-run = "snakemake --cores 4 --scheduler greedy --dry-run"
+reproduce = "snakemake --cores 1 --scheduler greedy --rerun-incomplete --printshellcmds"
+reproduce-dry-run = "snakemake --cores 1 --scheduler greedy --dry-run"
+paper = "snakemake --cores 1 --scheduler greedy --rerun-incomplete paper_all"
+presentation = "snakemake --cores 1 --scheduler greedy --rerun-incomplete presentation_all"
+verify-figures = "python scripts/verify_selected_figures.py"
+build = "python -m build --no-isolation"
+build-reproduction = "python -m build --no-isolation --outdir dist/reproduction reproduction"
+figure-1 = "snakemake --cores 1 --scheduler greedy --rerun-incomplete figure_1"
+figure-2 = "snakemake --cores 1 --scheduler greedy --rerun-incomplete figure_2"
+figure-3 = "snakemake --cores 1 --scheduler greedy --rerun-incomplete figure_3"
+figure-4 = "snakemake --cores 1 --scheduler greedy --rerun-incomplete figure_4"
+figure-5 = "snakemake --cores 1 --scheduler greedy --rerun-incomplete figure_5"
+figure-6 = "snakemake --cores 1 --scheduler greedy --rerun-incomplete figure_6"
+figure-7 = "snakemake --cores 1 --scheduler greedy --rerun-incomplete figure_7"
+figure-8 = "snakemake --cores 1 --scheduler greedy --rerun-incomplete figure_8"
 
 [dependencies]
 python = ">=3.11,<3.14"
@@ -25,7 +38,11 @@ scikit-learn = ">=1.9.1,<2"
 pyyaml = ">=6.0.3,<7"
 python-build = ">=1.6.1,<2"
 hatchling = ">=1.33.0,<2"
+pymupdf = ">=2.1,<3"
+tabulate = ">=0.9"
+threadpoolctl = ">=3.1"
 
 [pypi-dependencies]
 greenberg-clustering = { path = ".", editable = true }
+clustering-reproduction = { path = "reproduction", editable = true }
 

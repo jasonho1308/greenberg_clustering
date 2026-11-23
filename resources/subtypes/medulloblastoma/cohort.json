@@ -1,0 +1,247 @@
+{
+  "dataset": "GSE37418",
+  "title": "Novel mutations target distinct subgroups of medulloblastoma.",
+  "source_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE37418",
+  "source_files": [
+    {
+      "filename": "GSE37418_family.soft.gz",
+      "requested_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE37nnn/GSE37418/soft/GSE37418_family.soft.gz",
+      "final_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE37nnn/GSE37418/soft/GSE37418_family.soft.gz",
+      "retrieved_utc": "2026-11-10T12:17:05.267557+00:00",
+      "http_status": 200,
+      "headers": {
+        "Date": "Tue, 10 Nov 2026 12:16:59 GMT",
+        "Server": "Apache",
+        "Last-Modified": "Sun, 04 Oct 2026 08:02:06 GMT",
+        "Accept-Ranges": "bytes",
+        "Content-Length": "42772336",
+        "Cache-Control": "public, max-age=86400",
+        "Expires": "Tue, 17 Nov 2026 12:16:59 GMT",
+        "Strict-Transport-Security": "max-age=31536000; includeSubDomains; preload",
+        "Access-Control-Allow-Origin": "*",
+        "Access-Control-Allow-Methods": "GET,POST,PUT,OPTIONS",
+        "Access-Control-Allow-Headers": "RANGE, Cache-control, If-None-Match, Content-Type",
+        "Access-Control-Expose-Headers": "Content-Length, Content-Range, Content-Type",
+        "Keep-Alive": "timeout=5, max=1000",
+        "Connection": "Keep-Alive",
+        "Content-Type": "application/x-gzip"
+      },
+      "bytes": 42772336,
+      "sha256": "396e4c7c3e6ea66d50b09f201aef9337cc8b398dcdb2b51886c56de708e1ccd6",
+      "tls_verification": true
+    },
+    {
+      "filename": "GSE37418_series_matrix.txt.gz",
+      "requested_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE37nnn/GSE37418/matrix/GSE37418_series_matrix.txt.gz",
+      "final_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE37nnn/GSE37418/matrix/GSE37418_series_matrix.txt.gz",
+      "retrieved_utc": "2026-11-10T12:17:02.970214+00:00",
+      "http_status": 200,
+      "headers": {
+        "Date": "Tue, 10 Nov 2026 12:16:59 GMT",
+        "Server": "Apache",
+        "Last-Modified": "Sun, 04 Oct 2026 08:02:23 GMT",
+        "Accept-Ranges": "bytes",
+        "Content-Length": "14049142",
+        "Cache-Control": "public, max-age=86400",
+        "Expires": "Tue, 17 Nov 2026 12:16:59 GMT",
+        "Strict-Transport-Security": "max-age=31536000; includeSubDomains; preload",
+        "Access-Control-Allow-Origin": "*",
+        "Access-Control-Allow-Methods": "GET,POST,PUT,OPTIONS",
+        "Access-Control-Allow-Headers": "RANGE, Cache-control, If-None-Match, Content-Type",
+        "Access-Control-Expose-Headers": "Content-Length, Content-Range, Content-Type",
+        "Keep-Alive": "timeout=5, max=1000",
+        "Connection": "Keep-Alive",
+        "Content-Type": "application/x-gzip"
+      },
+      "bytes": 14049142,
+      "sha256": "104f6841218bcab68b23de777a70f082cf8a775f85cd6e9636e3bee2ddb71a23",
+      "tls_verification": true
+    },
+    {
+      "filename": "GSE37418_series_metadata.txt",
+      "requested_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE37418&targ=self&form=text&view=full",
+      "final_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE37418&targ=self&form=text&view=full",
+      "retrieved_utc": "2026-11-10T12:17:00.013441+00:00",
+      "http_status": 200,
+      "headers": {
+        "Date": "Tue, 10 Nov 2026 12:16:59 GMT",
+        "Server": "Apache",
+        "Strict-Transport-Security": "max-age=31536000; includeSubDomains; preload",
+        "Referrer-Policy": "origin-when-cross-origin",
+        "Content-Security-Policy": "upgrade-insecure-requests",
+        "Cache-Control": "private",
+        "Content-Disposition": "attachment; filename=GSE37418.txt",
+        "Ncbi-Phid": "07510A59AF30B3B10000000000000001.m_1",
+        "Ncbi-Sid": "07510A59AF30B3B1_0000SID",
+        "Access-Control-Allow-Methods": "POST, GET, PUT, OPTIONS, PATCH, DELETE",
+        "Access-Control-Allow-Origin": "",
+        "Access-Control-Allow-Credentials": "true",
+        "Access-Control-Allow-Headers": "Origin,X-Accept-Charset,X-Accept,Content-Type,X-Requested-With,NCBI-SID,NCBI-PHID",
+        "X-Frame-Options": "SAMEORIGIN",
+        "Content-Type": "geo/text",
+        "Set-Cookie": "ncbi_sid=07510A59AF30B3B1_0000SID; domain=.nih.gov; path=/; expires=Wed, 10 Nov 2027 12:16:59 GMT",
+        "Vary": "Accept-Encoding",
+        "Content-Encoding": "gzip",
+        "X-Ua-Compatible": "IE=Edge",
+        "X-Xss-Protection": "1; mode=block",
+        "Via": "1.1 google",
+        "Alt-Svc": "clear",
+        "Transfer-Encoding": "chunked"
+      },
+      "bytes": 6668,
+      "sha256": "4803bd364957028f6a0ece214df6d0b4622abb16718a20d22bd31e88b7db96c4",
+      "tls_verification": true
+    }
+  ],
+  "platform": {
+    "accession": "GPL570",
+    "title": "[HG-U133_Plus_2] Affymetrix Human Genome U133 Plus 2.0 Array",
+    "technology": "in situ oligonucleotide"
+  },
+  "source_sample_count": 76,
+  "eligible_sample_count": 73,
+  "n": 73,
+  "p": 54675,
+  "observation_unit": "GEO expression sample; independent patients not verified",
+  "classes": {
+    "Group3": 16,
+    "Group4": 39,
+    "SHH": 10,
+    "WNT": 8
+  },
+  "source_raw_subgroups": {
+    "G3": 16,
+    "G4": 39,
+    "SHH": 10,
+    "SHH OUTLIER": 1,
+    "U": 2,
+    "WNT": 8
+  },
+  "label_source": "Provider !Sample_characteristics_ch1 subgroup field; exact matrix-to-family-SOFT cross-check. No labels inferred from expression or clustering.",
+  "label_map": {
+    "WNT": "WNT",
+    "SHH": "SHH",
+    "G3": "Group3",
+    "G4": "Group4"
+  },
+  "eligibility_rule": "Include every primary medulloblastoma tumor with exact provider subgroup WNT, SHH, G3 or G4; exclude U and SHH OUTLIER; no expression-based sample exclusion.",
+  "excluded_count": 3,
+  "normal_count": 0,
+  "exclusions": [
+    {
+      "sample_id": "GSM918618",
+      "source_title": "SJMB073",
+      "source_column_index": 40,
+      "source_name": "Medulloblastoma",
+      "description": "primary tumor",
+      "platform": "GPL570",
+      "raw_subgroup": "U",
+      "label": "",
+      "included": false,
+      "exclusion_reason": "unknown subgroup U",
+      "age": "10yrs 10mos",
+      "sex": "Male",
+      "ethnic": "White",
+      "m_stage_as_provided": "MB-Myo"
+    },
+    {
+      "sample_id": "GSM918628",
+      "source_title": "SJMB118",
+      "source_column_index": 50,
+      "source_name": "Medulloblastoma",
+      "description": "primary tumor",
+      "platform": "GPL570",
+      "raw_subgroup": "SHH OUTLIER",
+      "label": "",
+      "included": false,
+      "exclusion_reason": "noncanonical/ambiguous provider subgroup: SHH OUTLIER",
+      "age": "8yrs 4mos",
+      "sex": "Male",
+      "ethnic": "Black",
+      "m_stage_as_provided": "MB-DN"
+    },
+    {
+      "sample_id": "GSM918644",
+      "source_title": "SJMB131",
+      "source_column_index": 66,
+      "source_name": "Medulloblastoma",
+      "description": "primary tumor",
+      "platform": "GPL570",
+      "raw_subgroup": "U",
+      "label": "",
+      "included": false,
+      "exclusion_reason": "unknown subgroup U",
+      "age": "9yrs 1mos",
+      "sex": "Female",
+      "ethnic": "Asian",
+      "m_stage_as_provided": "MB-Myo"
+    }
+  ],
+  "preprocessing": {
+    "provider_processing_verbatim": "The data were analyzed with Microarray Suite version 5.0 (MAS 5.0) using Affymetrix default analysis settings and global scaling as normalization method. The trimmed mean target intensity of each array was arbitrarily set to 100.  Natural log start stransfomation was perfomed in STATA/SE 11.2.",
+    "provider_value_description_verbatim": "natural log start transformed MAS5.0 signal intensity = ln(signal +20)",
+    "already_normalized": true,
+    "already_log_transformed": true,
+    "log_base": "e",
+    "provider_transform": "ln(MAS5 signal + 20)",
+    "normalization": "MAS 5.0 Affymetrix defaults; global scaling; trimmed mean target intensity 100",
+    "local_transformation": "None. Parse decimal provider values to float64 and transpose features x samples to samples x features. No second log, centering, scaling, feature selection, imputation, gene mapping, or label-based preprocessing.",
+    "feature_unit": "GPL570 probe set ID; all 54,675 provider rows retained, including any control probes; not 54,675 distinct genes."
+  },
+  "independence": {
+    "patient_ids_available": false,
+    "patient_ids_saved": false,
+    "patient_uniqueness_verified": false,
+    "source_gsm_unique": true,
+    "source_title_unique": true,
+    "duplicate_sample_titles": [],
+    "exact_duplicate_expression_samples": [],
+    "patient_identity_keys_found": [],
+    "patient_characteristic_keys_found": [],
+    "limitation": "No explicit patient/subject/donor identifier or patient-to-sample map in primary matrix or family SOFT. Unique SJMB titles are retained as source_title, not asserted to be patient IDs. Repeated patient identity cannot be ruled out. No patient_ids array emitted; report sample-level clustering only."
+  },
+  "expression_stats": {
+    "shape": [
+      73,
+      54675
+    ],
+    "dtype": "float64",
+    "min": 3.00072,
+    "max": 12.20074,
+    "quantiles": [
+      3.00072,
+      3.100092,
+      4.007333,
+      4.997888,
+      6.345285,
+      9.27862561999999,
+      12.20074
+    ],
+    "missing_or_nonfinite_count": 0,
+    "constant_feature_count": 0
+  },
+  "npz_schema": {
+    "expression": "float64 [n,p]",
+    "sample_ids": "Unicode [n] GEO GSM IDs",
+    "labels": "Unicode [n] canonical molecular subgroup",
+    "feature_ids": "Unicode [p] original provider probe set IDs",
+    "patient_ids": "intentionally absent: not provided"
+  },
+  "verification": {
+    "primary_series_sample_order_matches_matrix": true,
+    "matrix_metadata_matches_soft_all_sample_fields": true,
+    "soft_expression_matches_matrix_all_source_samples_exactly": true,
+    "all_source_sample_count": 76,
+    "all_source_expression_values_checked": 4155300,
+    "feature_ids_unique": true,
+    "sample_ids_unique": true,
+    "outputs_reread_allow_pickle_false": true
+  },
+  "created_utc": "2026-11-10T12:21:53.221550+00:00",
+  "software": {
+    "python": "3.13.18 | packaged by conda-forge | (main, Oct 26 2026, 12:09:25) [Clang 21.1.8 ]",
+    "numpy": "2.5.4",
+    "pandas": "3.1.1"
+  },
+  "scope": "Unsupervised clustering benchmark labels for external evaluation; not evidence of supervised classification or independent clinical validation."
+}

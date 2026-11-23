@@ -89,38 +89,38 @@ def _matrix(scores: Sequence[Sequence[float]]) -> np.ndarray:
 
 def correlation_log_energies(
     scores: Sequence[Sequence[float]], *, temperature: float = 1.0,
-    objective: str = "within-minus-across", max_items: int = 18,
+    max_items: int = 18,
 ) -> np.ndarray:
-    """Build all subset log energies with an O(n 2**n) subset recurrence.
+    """Build subset log energies using Appendix B.1 Fact 7 / Algorithm 3.
 
-    Default clustering log weight = (sum within scores - sum across scores)/T.
-    For a block C, log E_D(C) = [internal(C) - cut(C)/2]/T.
-    Thus every within edge contributes once and every across edge minus once
-    to the sum over blocks. The D-dependent offset is retained in log Z.
+    After reading the n*n matrix, use O(2**n) scalar arithmetic and storage:
+    log E(C) = log E(C minus i) + log E(C minus j)
+               - log E(C minus both i,j) + w_ij.
 
-    objective='within' instead uses sum of within scores / T. These are NOT
-    equivalent at the same temperature: dropping across scores changes a factor
-    of two as well as an additive constant.
+    The sole pairwise model is log E(C) = sum of within-cluster scores / T, as
+    defined in the official 2018 supplementary Appendix B/B.1 (pp.12-13).
+    Singleton log energy is zero. No across-score subtraction is implied.
+
+
     """
-    scores = _matrix(scores)
-    n = len(scores)
+    matrix = _matrix(scores)
+    n = len(matrix)
     if n > _n_items(max_items):
         raise ValueError("full subset energies exceed max_items safety limit")
     if not math.isfinite(temperature) or temperature <= 0:
         raise ValueError("temperature must be finite and positive")
-    if objective not in {"within", "within-minus-across"}:
-        raise ValueError("unknown correlation clustering objective")
     internal = np.zeros(1 << n)
-    incident = np.zeros(1 << n)
-    row_sums = scores.sum(axis=1)
     for mask in range(1, 1 << n):
         bit = mask & -mask
         i = bit.bit_length() - 1
         rest = mask ^ bit
-        internal[mask] = internal[rest] + sum(scores[i, j] for j in indices(rest))
-        incident[mask] = incident[rest] + row_sums[i]
-    result = internal if objective == "within" else 2 * internal - incident / 2
-    result = result / temperature
+        if rest:
+            second = rest & -rest
+            j = second.bit_length() - 1
+            # Logarithmic form of the paper's four-energy memoized identity.
+            internal[mask] = (internal[rest] + internal[mask ^ second]
+                              - internal[rest ^ second] + matrix[i, j])
+    result = internal / temperature
     result[0] = NEG_INF
     if not np.isfinite(result[1:]).all():
         raise ValueError("scores/temperature overflowed log energies")
@@ -343,6 +343,28 @@ class ClusterTrellis:
                 view[:, :step] += view[:, step:]
             self._together = np.clip(values, 0, 1)
         return float(self._together[mask])
+
+    def together_log_marginal(self, mask: int) -> float:
+        """Stable log P(a nonempty group belongs to one block).
+
+        Sum exact-block LOG marginals, not logarithms of ordinary probabilities.
+        This preserves paper-scale values below exp(-745), where floats underflow.
+        """
+        mask = self._mask(mask, nonempty=True)
+        self._normalizable()
+        vertices = self._ordered_vertices if self.is_sparse else range(1, self.full_mask + 1)
+        assert vertices is not None
+        terms = [self.cluster_log_marginal(s) for s in vertices if s & mask == mask]
+        return min(0.0, float(logsumexp(terms))) if terms else NEG_INF
+
+    def pairwise_log_marginals(self) -> np.ndarray:
+        """Exact same-cluster log probabilities; diagonal is log(1)=0."""
+        self._normalizable()
+        result = np.zeros((self.n_items, self.n_items))
+        for i in range(self.n_items):
+            for j in range(i + 1, self.n_items):
+                result[i, j] = result[j, i] = self.together_log_marginal((1 << i) | (1 << j))
+        return result
 
     def pairwise_marginals(self) -> np.ndarray:
         result = np.eye(self.n_items)

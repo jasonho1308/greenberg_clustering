@@ -1,0 +1,74 @@
+sample_id	source_title	source_column_index	source_name	description	platform	raw_subgroup	label	included	exclusion_reason	age	sex	ethnic	m_stage_as_provided
+GSM918578	SJMB018	0	Medulloblastoma	primary tumor	GPL570	G4	Group4	True		8yrs 4mos	Male	White	MB-CL
+GSM918579	SJMB043	1	Medulloblastoma	primary tumor	GPL570	G4	Group4	True		8yrs 3mos	Male	Black	MB-CL
+GSM918580	SJMB001	2	Medulloblastoma	primary tumor	GPL570	WNT	WNT	True		6yrs 6mos	Female	White	MB-CL
+GSM918581	SJMB014	3	Medulloblastoma	primary tumor	GPL570	G4	Group4	True		9yrs 2mos	Male	White	MB-CL
+GSM918582	SJMB012	4	Medulloblastoma	primary tumor	GPL570	SHH	SHH	True		8yrs 6mos	Male	Asian	MB-DN
+GSM918583	SJMB015	5	Medulloblastoma	primary tumor	GPL570	G4	Group4	True		8yrs 1mos	Female	White	MB-CL
+GSM918584	SJMB019	6	Medulloblastoma	primary tumor	GPL570	G4	Group4	True		8yrs 8mos	Male	White	MB-CL
+GSM918585	SJMB045	7	Medulloblastoma	primary tumor	GPL570	G4	Group4	True		9yrs 0mos	Female	White	MB-CL
+GSM918586	SJMB017	8	Medulloblastoma	primary tumor	GPL570	G3	Group3	True		10yrs 10mos	Male	White	MB-AN
+GSM918587	SJMB048	9	Medulloblastoma	primary tumor	GPL570	G3	Group3	True		9yrs 8mos	Male	other	MB-CL
+GSM918588	SJMB097	10	Medulloblastoma	primary tumor	GPL570	G3	Group3	True		4yrs 11mos	Male	White	MB-CL
+GSM918589	SJMB050	11	Medulloblastoma	primary tumor	GPL570	G3	Group3	True		5yrs 2mos	Male	Hispanic	MB-CL
+GSM918590	SJMB020	12	Medulloblastoma	primary tumor	GPL570	G4	Group4	True		8yrs 9mos	Male	Hispanic	MB-AN
+GSM918591	SJMB009	13	Medulloblastoma	primary tumor	GPL570	G4	Group4	True		9yrs 4mos	Male	White	MB-CL
+GSM918592	SJMB084	14	Medulloblastoma	primary tumor	GPL570	G4	Group4	True		14yrs 8mos	Male	Hispanic	MB-CL
+GSM918593	SJMB051	15	Medulloblastoma	primary tumor	GPL570	WNT	WNT	True		9yrs 1mos	Female	White	MB-CL
+GSM918594	SJMB052	16	Medulloblastoma	primary tumor	GPL570	G3	Group3	True		4yrs 8mos	Male	White	MB-AN
+GSM918595	SJMB016	17	Medulloblastoma	primary tumor	GPL570	G4	Group4	True		7yrs 9mos	Female	Asian Indian	MB-CL
+GSM918596	SJMB021	18	Medulloblastoma	primary tumor	GPL570	G4	Group4	True		3yrs 4mos	Female	White	MB-CL
+GSM918597	SJMB023	19	Medulloblastoma	primary tumor	GPL570	G4	Group4	True		5yrs 5mos	Male	White	MB-CL
+GSM918598	SJMB101	20	Medulloblastoma	primary tumor	GPL570	G4	Group4	True		11yrs 9mos	Male	White	MB-CL
+GSM918599	SJMB024	21	Medulloblastoma	primary tumor	GPL570	G4	Group4	True		6yrs 9mos	Male	Hispanic	MB-CL
+GSM918600	SJMB025	22	Medulloblastoma	primary tumor	GPL570	G3	Group3	True		12yrs 11mos	Male	White	MB-AN
+GSM918601	SJMB006	23	Medulloblastoma	primary tumor	GPL570	G3	Group3	True		3yrs 4mos	Male	White	MB-AN
+GSM918602	SJMB104	24	Medulloblastoma	primary tumor	GPL570	G4	Group4	True		13yrs 5mos	Female	Hispanic	MB-CL
+GSM918603	SJMB028	25	Medulloblastoma	primary tumor	GPL570	WNT	WNT	True		11yrs 7mos	Male	White	MB-CL
+GSM918604	SJMB063	26	Medulloblastoma	primary tumor	GPL570	G4	Group4	True		3yrs 8mos	Male	White	MB-CL
+GSM918605	SJMB064	27	Medulloblastoma	primary tumor	GPL570	G4	Group4	True		5yrs 0mos	Male	White	MB-CL
+GSM918606	SJMB107	28	Medulloblastoma	primary tumor	GPL570	SHH	SHH	True		16yrs 1mos	Female	White	MB-DN
+GSM918607	SJMB067	29	Medulloblastoma	primary tumor	GPL570	SHH	SHH	True		10yrs 0mos	Female	Asian Indian	MB-AN
+GSM918608	SJMB068	30	Medulloblastoma	primary tumor	GPL570	SHH	SHH	True		3yrs 2mos	Female	Asian	MB-CL
+GSM918609	SJMB055	31	Medulloblastoma	primary tumor	GPL570	SHH	SHH	True		8yrs 7mos	Female	White	MB-AN
+GSM918610	SJMB070	32	Medulloblastoma	primary tumor	GPL570	G4	Group4	True		11yrs 9mos	Male	White	MB-AN
+GSM918611	SJMB030	33	Medulloblastoma	primary tumor	GPL570	G3	Group3	True		8yrs 7mos	Male	White	MB-CL
+GSM918612	SJMB087	34	Medulloblastoma	primary tumor	GPL570	G3	Group3	True		3yrs 2mos	Male	Hispanic	MB-AN
+GSM918613	SJMB088	35	Medulloblastoma	primary tumor	GPL570	G4	Group4	True		4yrs 3mos	Male	White	MB-CL
+GSM918614	SJMB031	36	Medulloblastoma	primary tumor	GPL570	G3	Group3	True		6yrs 11mos	Male	Hispanic	MB-AN
+GSM918615	SJMB091	37	Medulloblastoma	primary tumor	GPL570	G4	Group4	True		6yrs 2mos	Male	Hispanic	MB-AN
+GSM918616	SJMB093	38	Medulloblastoma	primary tumor	GPL570	G4	Group4	True		11yrs 7mos	Male	White	MB-AN
+GSM918617	SJMB032	39	Medulloblastoma	primary tumor	GPL570	G4	Group4	True		12yrs 11mos	Female	Asian	MB-CL
+GSM918619	SJMB033	41	Medulloblastoma	primary tumor	GPL570	SHH	SHH	True		16yrs 8mos	Male	White	MB-CL
+GSM918620	SJMB003	42	Medulloblastoma	primary tumor	GPL570	SHH	SHH	True		7yrs 0mos	Female	Asian	MB-DN
+GSM918621	SJMB004	43	Medulloblastoma	primary tumor	GPL570	SHH	SHH	True		8yrs 9mos	Male	Hispanic	MB-CL
+GSM918622	SJMB010	44	Medulloblastoma	primary tumor	GPL570	G4	Group4	True		6yrs 9mos	Female	Black	MB-AN
+GSM918623	SJMB011	45	Medulloblastoma	primary tumor	GPL570	G4	Group4	True		8yrs 8mos	Male	White	MB-CL
+GSM918624	SJMB094	46	Medulloblastoma	primary tumor	GPL570	G3	Group3	True		5yrs 2mos	Male	Hispanic	MB-CL
+GSM918625	SJMB114	47	Medulloblastoma	primary tumor	GPL570	WNT	WNT	True		9yrs 2mos	Female	Pacific Islander	MB-CL
+GSM918626	SJMB035	48	Medulloblastoma	primary tumor	GPL570	G4	Group4	True		6yrs 4mos	Male	Hispanic	MB-CL
+GSM918627	SJMB117	49	Medulloblastoma	primary tumor	GPL570	G4	Group4	True		6yrs 11mos	Male	White	MB-CL
+GSM918629	SJMB008	51	Medulloblastoma	primary tumor	GPL570	G3	Group3	True		13yrs 7mos	Male	White	MB-AN
+GSM918630	SJMB036	52	Medulloblastoma	primary tumor	GPL570	G4	Group4	True		6yrs 4mos	Female	Black	MB-CL
+GSM918631	SJMB079	53	Medulloblastoma	primary tumor	GPL570	G4	Group4	True		5yrs 9mos	Female	Asian Indian	MB-CL
+GSM918632	SJMB078	54	Medulloblastoma	primary tumor	GPL570	G4	Group4	True		9yrs 2mos	Male	White	MB-AN
+GSM918633	SJMB038	55	Medulloblastoma	primary tumor	GPL570	G4	Group4	True		8yrs 8mos	Male	White	MB-CL
+GSM918634	SJMB039	56	Medulloblastoma	primary tumor	GPL570	G4	Group4	True		8yrs 2mos	Male	White	MB-CL
+GSM918635	SJMB080	57	Medulloblastoma	primary tumor	GPL570	G4	Group4	True		5yrs 10mos	Male	Asian Indian	MB-CL
+GSM918636	SJMB081	58	Medulloblastoma	primary tumor	GPL570	G3	Group3	True		7yrs 1mos	Female	other	MB-AN
+GSM918637	SJMB082	59	Medulloblastoma	primary tumor	GPL570	G3	Group3	True		3yrs 11mos	Male	Asian	MB-CL
+GSM918638	SJMB040	60	Medulloblastoma	primary tumor	GPL570	WNT	WNT	True		8yrs 2mos	Female	Hispanic	MB-CL
+GSM918639	SJMB122	61	Medulloblastoma	primary tumor	GPL570	G3	Group3	True		5yrs 0mos	Male	White	MB-CL
+GSM918640	SJMB124	62	Medulloblastoma	primary tumor	GPL570	G3	Group3	True		10yrs 3mos	Male	White	MB-CL
+GSM918641	SJMB137	63	Medulloblastoma	primary tumor	GPL570	WNT	WNT	True		8yrs 5mos	Male	White	MB-CL
+GSM918642	SJMB129	64	Medulloblastoma	primary tumor	GPL570	WNT	WNT	True		8yrs 5mos	Female	other	MB-CL
+GSM918643	SJMB139	65	Medulloblastoma	primary tumor	GPL570	WNT	WNT	True		8yrs 4mos	Female	Asian	MB-CL
+GSM918645	SJMB085	67	Medulloblastoma	primary tumor	GPL570	G4	Group4	True		6yrs 11mos	Male	White	MB-CL
+GSM918646	SJMB027	68	Medulloblastoma	primary tumor	GPL570	G4	Group4	True		9yrs 10mos	Male	White	MB-CL
+GSM918647	SJMB069	69	Medulloblastoma	primary tumor	GPL570	G4	Group4	True		11yrs 8mos	Male	White	MB-AN
+GSM918648	SJMB071	70	Medulloblastoma	primary tumor	GPL570	G4	Group4	True		12yrs 1mos	Male	White	MB-CL
+GSM918649	SJMB089	71	Medulloblastoma	primary tumor	GPL570	SHH	SHH	True		4yrs 1mos	Male	White	MB-DN
+GSM918650	SJMB090	72	Medulloblastoma	primary tumor	GPL570	G4	Group4	True		12yrs 2mos	Male	White	MB-CL
+GSM918651	SJMB013	73	Medulloblastoma	primary tumor	GPL570	SHH	SHH	True		5yrs 1mos	Male	White	MB-DN
+GSM918652	SJMB034	74	Medulloblastoma	primary tumor	GPL570	G4	Group4	True		10yrs 10mos	Male	Hispanic	MB-CL
+GSM918653	SJMB037	75	Medulloblastoma	primary tumor	GPL570	G4	Group4	True		5yrs 9mos	Male	Black	MB-CL

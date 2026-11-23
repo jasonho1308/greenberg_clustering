@@ -14,7 +14,7 @@ import yaml
 
 from greenberg_clustering import ClusterTrellis, correlation_log_energies
 from greenberg_clustering.supports import hierarchical_tree, paired_atom_sparse
-from greenberg_clustering.evaluation import (BatchedSubsetMAP, empirical_pairs, evaluate,
+from clustering_reproduction.evaluation import (BatchedSubsetMAP, empirical_pairs, evaluate,
                              external_metrics, load_prepared, pair_errors,
                              partition_labels, perturb_map_samples,
                              select_baseline, validate_artifacts)
@@ -66,7 +66,7 @@ def test_accelerator_vs_core_and_independent_enumerator(n):
 
 
 @pytest.mark.parametrize("n", [1, 2, 5, 8, 12])
-def test_full_score_energies_keep_D_constants_and_temperature(n):
+def test_score_energies_are_within_only_and_temperature_scaled(n):
     rng = np.random.default_rng(22 + n)
     scores = rng.normal(size=(n, n))
     scores = (scores + scores.T) / 2
@@ -76,11 +76,11 @@ def test_full_score_energies_keep_D_constants_and_temperature(n):
         energies = accelerator.energies_from_scores(scores, temperature)
         expected = correlation_log_energies(scores, temperature=temperature)
         assert np.allclose(energies, expected, atol=1e-12)
-        # Independently evaluate an arbitrary whole partition's within-across.
+        # Independently evaluate the within-only score of a whole partition.
         labels = np.arange(n) % 3
         partition = tuple(sum(1 << int(i) for i in np.flatnonzero(labels == k)) for k in np.unique(labels))
-        score = sum(scores[i, j] * (1 if labels[i] == labels[j] else -1)
-                    for i in range(n) for j in range(i + 1, n)) / temperature
+        score = sum(scores[i,j] for i in range(n) for j in range(i+1,n)
+                    if labels[i] == labels[j]) / temperature
         assert sum(energies[s] for s in partition) == pytest.approx(score, abs=1e-11)
     if n <= 8:
         result, value = accelerator.solve(expected)
@@ -216,7 +216,7 @@ def test_cli_all_artifacts_and_no_false_real_data_claim(tmp_path):
     config_path = tmp_path / "config.yaml"
     config_path.write_text(yaml.safe_dump(config))
     output = tmp_path / "evaluation"
-    process = subprocess.run([sys.executable, "-m", "greenberg_clustering.evaluation", "--prepared", str(path), "--config", str(config_path), "--setting", "fixture", "--dataset", "synthetic_unit_fixture", "--output-dir", str(output)],
+    process = subprocess.run([sys.executable, "-m", "clustering_reproduction.evaluation", "--prepared", str(path), "--config", str(config_path), "--setting", "fixture", "--dataset", "synthetic_unit_fixture", "--output-dir", str(output)],
                              cwd=tmp_path, capture_output=True, text=True, check=True)
     assert json.loads(process.stdout)["artifacts_validated"]
     report = validate_artifacts(output, 6)

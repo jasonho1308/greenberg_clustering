@@ -7,7 +7,7 @@ import traceback
 for variable in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS"):
     os.environ[variable] = str(snakemake.threads)
 
-from greenberg_clustering.evaluation import main
+from clustering_reproduction.evaluation import main
 
 args = ["--prepared", str(snakemake.input.prepared), "--config", str(snakemake.input.config),
         "--dataset", str(snakemake.wildcards.dataset), "--setting", str(snakemake.wildcards.setting),

@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "sources": [
+    {
+      "id": 1,
+      "url": "https://papers.nips.cc/paper_files/paper/2018/file/29c4a0e4ef7d1969a94a5f4aadd20690-Supplemental.zip",
+      "title": "Official 2018 supplementary appendix",
+      "accessed": "2026-11-10"
+    },
+    {
+      "id": 2,
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2018/file/29c4a0e4ef7d1969a94a5f4aadd20690-Paper.pdf",
+      "title": "Greenberg et al., NeurIPS 2018",
+      "accessed": "2026-11-10"
+    }
+  ]
+}
