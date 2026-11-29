@@ -23,11 +23,10 @@ from greenberg_clustering.partition_utils import partition_labels
 from clustering_reproduction.feature_baselines import feature_baselines
 from clustering_reproduction.full_inference_comparison import aligned_display_labels, _palette, fit_full
 from greenberg_clustering.large import fit_hierarchy
-from clustering_reproduction.original_brca import load_original
+from clustering_reproduction.original_brca import SOURCE_DIR, load_original
 from greenberg_clustering.paper_model import preprocess_expression
 from clustering_reproduction.tree_visualization import hierarchy_geometry
 
-SOURCE_DIR = Path('resources/paper/original_tcga_brca11')
 PREPARED_DIR = Path('results/selected/brca11')
 FIGURE_PATH = Path('results/paper/figure_1a.png')
 REFERENCE_SHA256 = 'a2b64a035b9588571de1952f0422d533df04ae6f8517447b1789bae7fc740000'
@@ -100,7 +99,7 @@ def prepare_brca(project_root, output_dir=PREPARED_DIR):
     source = root / SOURCE_DIR
     output = _under_root(root, output_dir)
     loaded = load_original(source)  # Pinned official manifest + every raw MD5/size.
-    reference_path = source / 'subtypes/reference_labels_primary_2018.csv'
+    reference_path = source / 'reference_labels_primary_2018.csv'
     if _sha256(reference_path) != REFERENCE_SHA256:
         raise ValueError('released source subtype reference checksum changed')
     with reference_path.open(newline='') as stream:

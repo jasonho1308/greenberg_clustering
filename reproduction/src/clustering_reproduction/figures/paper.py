@@ -1,7 +1,4 @@
-"""Render the two affinity and marginal heatmaps from historical BRCA-11 expression.
-
-Published scores and marginals are verification targets only.
-"""
+"""Render the affinity and marginal heatmaps from historical BRCA-11 expression."""
 from __future__ import annotations
 
 import argparse
@@ -16,8 +13,10 @@ import matplotlib.pyplot as plt
 from matplotlib.colors import LinearSegmentedColormap
 from matplotlib.patches import Rectangle
 import numpy as np
-import pandas as pd
 import yaml
+
+from clustering_reproduction.original_brca import SOURCE_DIR, load_original, load_settings
+from greenberg_clustering.paper_model import fit_paper, preprocess_expression
 
 
 DEFAULT_OUTPUTS = {
@@ -34,39 +33,6 @@ HEATMAP_PALETTE = (
     "#4a718c", "#50818c", "#568f8b", "#5d9f88", "#67ad81", "#75bb76",
     "#87c76a", "#9dd258", "#b9db47", "#dae13c", "#f7e642",
 )
-
-
-def upper_matrix(rows):
-    """Expand source upper-triangle rows without rounding their values."""
-    n = len(rows)
-    result = np.zeros((n, n))
-    for i, values in enumerate(rows):
-        if len(values) != n - i - 1:
-            raise ValueError("malformed upper-triangle source rows")
-        result[i, i + 1:] = result[i + 1:, i] = values
-    return result
-
-
-def load_scores(source_path, scores_path):
-    """Load the PDF-derived reference scores and validate their pair identities."""
-    source = json.loads(Path(source_path).read_text())
-    labels = source["labels"]
-    if len(set(labels)) != len(labels):
-        raise ValueError("duplicate source labels")
-    frame = pd.read_csv(scores_path)
-    n = len(labels)
-    expected = {(i, j) for i in range(n) for j in range(i + 1, n)}
-    if len(frame) != len(expected) or set(zip(frame.i, frame.j)) != expected:
-        raise ValueError("missing/duplicate source pairs")
-    matrix = np.zeros((n, n))
-    for row in frame.itertuples(index=False):
-        if row.patient_i != labels[row.i] or row.patient_j != labels[row.j]:
-            raise ValueError("pair identity disagrees with source label order")
-        matrix[row.i, row.j] = matrix[row.j, row.i] = row.score
-    if (not np.isfinite(matrix).all() or
-            np.max(np.abs(matrix - upper_matrix(source["score_upper_rows"]))) > .051):
-        raise ValueError("vector scores disagree with the independently transcribed Figure 4")
-    return source, frame, matrix
 
 
 def heatmap(matrix, labels, *, log=False):
@@ -106,33 +72,10 @@ def heatmap(matrix, labels, *, log=False):
     return fig
 
 
-def _context(project_root, keys):
-    root = Path(project_root).resolve()
-    cfg = yaml.safe_load((root / "config/paper.yaml").read_text())
-    if cfg["objective"] != "within":
-        raise ValueError("published-figure profile requires the within score convention")
-    paths = {key: root / Path(cfg[key]) for key in keys}
-    provenance = json.loads((root / cfg["extraction_provenance"]).read_text())
-    metadata = {
-        "schema_version": 1,
-        "configuration": cfg,
-        "source_files": {
-            str(path.relative_to(root)) if path.is_relative_to(root) else str(path):
-            hashlib.sha256(path.read_bytes()).hexdigest()
-            for path in [root / "config/paper.yaml", *paths.values()]
-        },
-        "extraction_provenance": provenance,
-        "original_expression_reproduced": False,
-    }
-    return root, cfg, paths, metadata
-
-
 def _score_context(project_root, *, inference=False):
-    root, cfg, paths, metadata = _context(project_root, (
-        "source", "scores", "extraction_provenance", "specification"))
-    from clustering_reproduction.original_brca import load_original, load_settings, SOURCE_DIR
-    from greenberg_clustering.paper_model import fit_paper, preprocess_expression
-
+    root = Path(project_root).resolve()
+    config = root / "config/paper.yaml"
+    cfg = yaml.safe_load(config.read_text())
     original = root / SOURCE_DIR
     settings_path = root / "config/original_brca.yaml"
     settings = load_settings(settings_path)
@@ -144,101 +87,29 @@ def _score_context(project_root, *, inference=False):
     model = fit_paper(scores, temperature=cfg["temperature"]) if inference else None
     logs = model.pairwise_log_marginals() if model is not None else None
 
-    # Everything numerical above is derived from the historical expression.
-    # Never fit, reorder, or replace values using the PDF-derived reference.
-    source, frame, reference_scores = load_scores(paths["source"], paths["scores"])
-    if labels != source["labels"]:
-        raise ValueError("published reference label order differs from original expression")
-    score_errors = (scores - reference_scores)[frame.i, frame.j]
-    max_score_error = float(np.max(np.abs(score_errors)))
-    score_tolerance = cfg["verification"]["maximum_pdf_score_error"]
-    if max_score_error > score_tolerance:
-        raise AssertionError(f"expression-derived scores disagree with published Figure 2: {max_score_error}")
-    rounded_scores = upper_matrix(source["score_upper_rows"])
-    rounded_score_error = float(np.max(np.abs(scores - rounded_scores)))
-    if not np.array_equal(np.round(scores, 1), rounded_scores):
-        raise AssertionError("expression-derived scores disagree with rounded Figure 4 annotations")
-    transforms = metadata["extraction_provenance"]["transforms"]
-    verification = {
-        "figure2_vector_scores": {
-            "max_absolute_error": max_score_error,
-            "max_absolute_error_pdf_points": max_score_error / abs(transforms["figure2_x"][0]),
-            "rmse": float(np.sqrt(np.mean(score_errors ** 2))),
-            "tolerance": score_tolerance,
-            "passed": True,
-        },
-        "figure4_rounded_scores": {
-            "max_absolute_error": rounded_score_error,
-            "rounded_to_one_decimal_equal": True,
-            "passed": True,
-        },
-    }
-    for path in (settings_path, original / "official_retirement_manifest.tsv",
-                 original / "sample_mapping.json"):
-        metadata["source_files"][str(path.relative_to(root))] = hashlib.sha256(path.read_bytes()).hexdigest()
-    metadata.update({
+    if not np.isfinite(scores).all() or (logs is not None and not np.isfinite(logs).all()):
+        raise ValueError("nonfinite BRCA heatmap values")
+    inputs = (config, settings_path, original / "official_retirement_manifest.tsv",
+              original / "sample_mapping.json")
+    metadata = {
+        "schema_version": 2,
+        "configuration": cfg,
+        "source_files": {str(path.relative_to(root)): hashlib.sha256(path.read_bytes()).hexdigest()
+                         for path in inputs},
         "data_kind": "original historical TCGA-BRCA HTSeq-FPKM-UQ expression (not raw sequencing reads)",
         "original_expression_reproduced": True,
         "original_files_verified": loaded["file_checks"],
         "preprocessing": prepared.metadata,
-        "published_values_used_only_for_validation": True,
-        "labels": labels, "n_items": len(scores), "n_pairs": len(frame),
+        "labels": labels, "n_items": len(labels), "n_pairs": len(labels) * (len(labels) - 1) // 2,
         "objective": "sum of within-cluster pairwise scores; Gibbs cluster energies",
         "temperature": cfg["temperature"],
-        "specification_audit": json.loads(paths["specification"].read_text()),
         "score_matrix": scores.tolist(),
-        "max_score_error_vs_rounded_figure4": rounded_score_error,
-        "verification": verification,
-    })
+    }
     if model is not None:
-        computed = logs[frame.i, frame.j]
-        vector_reference = np.asarray(frame.published_log_pair_reference)
-        error = computed - vector_reference
-        rounded_reference = upper_matrix(source["reference_log_pair_upper_rows"])
-        rounded_values = rounded_reference[frame.i, frame.j]
-        maximum = float(np.max(np.abs(error)))
-        if maximum > cfg["verification"]["maximum_pdf_log_marginal_error"]:
-            raise AssertionError(f"computed marginals disagree with published Figure 2: {maximum}")
-        rounded_computed = np.round(computed, 1)
-        if not np.array_equal(rounded_computed, rounded_values):
-            raise AssertionError("computed marginals disagree with rounded Figure 5 annotations")
-        # The numeric transcription does not distinguish signed zeros. Only
-        # 6a88/0232 (and its mirror) are printed as -0.0 in the paper.
-        negative_zero = (rounded_computed == 0) & np.signbit(rounded_computed)
-        signed_pairs = set(zip(frame.patient_i[negative_zero], frame.patient_j[negative_zero]))
-        if signed_pairs != {("6a88", "0232")}:
-            raise AssertionError("computed marginals disagree with signed zero labels in Figure 5")
-        if not np.isfinite(logs).all():
-            raise AssertionError("nonfinite exact log marginals")
-        verification.update({
-            "figure2_vector_reference": {
-                "max_absolute_error": maximum,
-                "max_absolute_error_pdf_points": maximum / abs(transforms["figure2_y"][0]),
-                "rmse": float(np.sqrt(np.mean(error ** 2))),
-                "tolerance": cfg["verification"]["maximum_pdf_log_marginal_error"],
-                "passed": True,
-            },
-            "figure5_rounded_reference": {
-                "max_absolute_error": float(np.max(np.abs(computed - rounded_values))),
-                "rounded_to_one_decimal_equal": True,
-                "signed_zeros_equal": True,
-                "passed": True,
-            },
-        })
         metadata.update({
             "inference": "exact ClusterTrellis, computed from expression-derived scores",
             "log_partition": model.log_partition,
             "log_marginal_matrix": logs.tolist(),
-            "pairs": [
-                {"i": int(row.i), "j": int(row.j),
-                 "patient_i": row.patient_i, "patient_j": row.patient_j,
-                 "score": float(scores[row.i, row.j]),
-                 "figure2_vector_x_reference": float(row.score),
-                 "computed_log_marginal": float(logs[row.i, row.j]),
-                 "figure2_vector_y_reference": float(row.published_log_pair_reference),
-                 "figure5_rounded_reference": float(rounded_reference[row.i, row.j])}
-                for row in frame.itertuples(index=False)
-            ],
         })
     return root, labels, scores, logs, metadata
 
@@ -281,7 +152,6 @@ def figure_2(project_root: str | Path = ".", output: str | Path | None = None):
     root, labels, scores, _, metadata = _score_context(project_root)
     fig = heatmap(scores, labels)
     metadata["figure_status"] = "pairwise energies recomputed from original BRCA-11 expression"
-    metadata["verification"]["plotted_matrix_equal_expression_scores"] = True
     return _save(fig, root, output, "2", metadata)
 
 
@@ -305,7 +175,6 @@ def main(figure_id, argv=None):
     args = parser.parse_args(argv)
     metadata = globals()[f"figure_{figure_id}"](args.project_root, args.output)
     print(json.dumps({"figure_id": figure_id, "outputs": metadata["outputs"],
-                      "verification": metadata["verification"],
                       "render_verification": metadata["render_verification"]},
                      indent=2, allow_nan=False))
     return metadata

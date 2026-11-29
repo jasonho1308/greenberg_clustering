@@ -5,8 +5,8 @@ of Uncertainty in Clustering* (NeurIPS 2018). Not the authors' official software
 
 ## Use in any Python project
 
-Install the built `greenberg_clustering-0.3.0-py3-none-any.whl` with that project's
-dependency manager. Its only required dependencies are **NumPy and SciPy**.
+Run `python -m pip install .` from the repository root, or install a built wheel
+in another project. The only runtime dependencies are **NumPy and SciPy**.
 The wheel does not include or require the reproduction project, BRCA/B-ALL data,
 plotting code, Snakemake, pandas, scikit-learn, or any repository-relative paths.
 
@@ -22,14 +22,6 @@ log_probabilities = model.pairwise_log_marginals()
 samples = model.sample(10, seed=1)
 restricted = fit_hierarchy(scores, method="average", temperature=1.0)
 ```
-
-## Independent-project verification
-
-The repository provides `examples/standalone/`, a separate Pixi environment that
-installs the built wheel (not an editable source checkout) with only NumPy/SciPy.
-After `pixi run build`, run `pixi run test-library-alone` from the repository root.
-The example checks that project/plotting packages are absent and exercises MAP,
-marginals, sampling, sparse support, tree inference, preprocessing and acceleration.
 
 ## Modules
 

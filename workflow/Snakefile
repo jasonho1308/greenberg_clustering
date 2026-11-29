@@ -21,7 +21,7 @@ rule selected_figures:
     input:
         SELECTED_SVGS
 
-ORIGINAL_BRCA_SOURCE = "resources/paper/original_tcga_brca11"
+ORIGINAL_BRCA_SOURCE = "resources/braca"
 ORIGINAL_BRCA_MAPPING = f"{ORIGINAL_BRCA_SOURCE}/sample_mapping.json"
 ORIGINAL_BRCA_MANIFEST = f"{ORIGINAL_BRCA_SOURCE}/official_retirement_manifest.tsv"
 ORIGINAL_BRCA_RAW = [
@@ -31,5 +31,4 @@ ORIGINAL_BRCA_RAW = [
 
 include: "rules/figures_paper.smk"
 include: "rules/figures_brca.smk"
-include: "rules/etv6_analysis.smk"
 include: "rules/figures_matched18.smk"

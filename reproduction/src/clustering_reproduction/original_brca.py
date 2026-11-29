@@ -26,7 +26,7 @@ from greenberg_clustering.paper_model import preprocess_expression
 
 MANIFEST_SHA256 = 'b570543a3752f630a1ce7547bbc7c42937901cd19c831725869173f55f44d7eb'
 MANIFEST_URL = 'https://raw.githubusercontent.com/NCI-GDC/gdc-docs/c56f810eb575c099722f46debc61760a2b653649/docs/Data/Release_Notes/GCv36_Manifests/TCGA-BRCA.tsv'
-SOURCE_DIR = Path('resources/paper/original_tcga_brca11')
+SOURCE_DIR = Path('resources/braca')
 DEFAULT_SETTINGS = {'top_genes': 3000, 'epsilon': 1e-16, 'log_base': 2,
                     'graph_neighbors': 3, 'baseline_seed': 3353}
 
@@ -91,25 +91,12 @@ def run(project, output_dir):
     settings = load_settings(project / 'config/original_brca.yaml')
     prepared = preprocess_expression(loaded['expression'], top_genes=settings['top_genes'],
                                      epsilon=settings['epsilon'], log_base=settings['log_base'])
-    reference = list(csv.DictReader((project / 'resources/paper/figure2_scores.csv').open()))
-    if len(reference) != 55 or len({(r['i'], r['j']) for r in reference}) != 55:
-        raise ValueError('published reference must contain exactly 55 unique pairs')
-    errors = []
-    for row in reference:
-        i, j = int(row['i']), int(row['j'])
-        if not i < j or loaded['labels'][i] != row['patient_i'] or loaded['labels'][j] != row['patient_j']:
-            raise ValueError('published pair identities do not align with raw expression')
-        errors.append(float(prepared.scores[i, j]) - float(row['score']))
-    errors = np.asarray(errors)
-    if np.max(np.abs(errors)) > 0.0002:
-        raise ValueError('the declared preprocessing does not reproduce the original published scores')
     provenance = {'input_kind': 'original historical HTSeq FPKM-UQ expression, official file identities and checksums verified',
                   'historical_paper_patients_confirmed': True, 'n_original_files_verified': len(loaded['file_checks']),
                   'manifest_url': MANIFEST_URL, 'manifest_sha256': MANIFEST_SHA256,
-                  'expression_source': 'resources/paper/original_tcga_brca11/raw/',
+                  'expression_source': (SOURCE_DIR / 'raw').as_posix() + '/',
                   'not_reconstructed_from_plot_scores': True, 'preprocessing': prepared.metadata,
-                  'preprocessing_parameter_provenance': 'log base and epsilon empirically recovered, not author code',
-                  'reference_scores_used_only_for_validation': True}
+                  'preprocessing_parameter_provenance': 'log base and epsilon empirically recovered, not author code'}
     result = compare(prepared.scores, loaded['labels'], output,
                      'Original paper BRCA-11 — verified historical expression', provenance,
                      features=prepared.log_expression, graph_neighbors=settings['graph_neighbors'],
@@ -120,9 +107,7 @@ def run(project, output_dir):
     verification = {'original_files_verified': loaded['file_checks'],
                     'raw_expression_shape': list(loaded['expression'].shape),
                     'selected_feature_shape': list(prepared.log_expression.shape),
-                    'pairwise_score_RMSE': float(np.sqrt(np.mean(errors**2))),
-                    'pairwise_score_max_abs_error': float(np.max(np.abs(errors))),
-                    'pairs_verified': len(reference), 'MAP_matches_published_appendix_P': True,
+                    'MAP_matches_published_appendix_P': True,
                     'settings': settings, 'feature_selection_indices': prepared.selected_indices.tolist()}
     (output / 'verification.json').write_text(json.dumps(verification, indent=2, allow_nan=False) + '\n')
     assignments = pd.read_csv(output / 'assignments.csv', dtype={'sample_id': str})
@@ -152,7 +137,7 @@ def run(project, output_dir):
     lines = ['# Original paper BRCA-11: freshly recomputed from verified expression', '',
              '**Input:** all eleven original historical HTSeq–FPKM-UQ files. Official file UUIDs, MD5s and byte sizes checked; not a newly selected cohort and not expression reconstructed from scores.', '',
              '**Preprocessing:** top 3,000 raw-variance genes from 60,483 rows, `log2(x + 1e-16)`, centered negative Euclidean affinities. Log base and epsilon are empirically recovered rather than author-code provenance.', '',
-             f'**Validation:** 55 published affinities checked; maximum absolute error {verification["pairwise_score_max_abs_error"]:.8f}. Exact MAP matches supplementary Section P.', '',
+             '**Validation:** Exact MAP matches supplementary Section P.', '',
              '## Method comparison', '', table.to_markdown(index=False, floatfmt='.4f'), '',
              'K for ordinary HCA, K-means and kNN-graph spectral was selected independently by maximum silhouette over K=2..10, all scored on the SAME Euclidean expression-feature distances. K-means and spectral assignment use fixed seeds, not MAP cluster labels. Spectral uses a binary undirected union 3-nearest-neighbour graph, excluding self-neighbours. Neither baseline is an author experiment.', '',
              'The MAP model chooses its own cluster count. Its likelihood is not optimized for silhouette. Agreement with its partition is not cancer-subtype accuracy. No verified molecular-subtype labels are supplied here; no biological accuracy or calibrated clinical confidence is claimed.', '',

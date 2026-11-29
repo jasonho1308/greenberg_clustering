@@ -2,21 +2,21 @@
 figures:
   "1a":
     output: results/paper/figure_1a.svg
-    script: scripts/figures/figure_1a.py
+    script: workflow/scripts/figure_1a.py
     rule: figure_1a
     scope: Historical BRCA-11, unrestricted versus average-tree MAP with source subtype annotations
   "1b":
     output: results/paper/figure_1b.svg
-    script: scripts/figures/figure_1b.py
+    script: workflow/scripts/figure_1b.py
     rule: figure_1b
     scope: Frozen matched-18 design, unrestricted versus average-tree MAP
   "2":
     output: results/paper/figure_2.svg
-    script: scripts/figures/figure_2.py
+    script: workflow/scripts/figure_2.py
     rule: figure_2
     scope: Pairwise affinities recomputed from historical BRCA-11 expression (Greenberg et al. Figure 4)
   "3":
     output: results/paper/figure_3.svg
-    script: scripts/figures/figure_3.py
+    script: workflow/scripts/figure_3.py
     rule: figure_3
     scope: Exact log marginals recomputed from expression-derived affinities (Greenberg et al. Figure 5)

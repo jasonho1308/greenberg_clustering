@@ -1,43 +1,32 @@
 # greenberg-clustering
 
-A standalone Python library for exact clustering and uncertainty estimation using the cluster trellis. It independently implements the approach of Greenberg et al., *Compact Representation of Uncertainty in Clustering* (NeurIPS 2018).
+An independent Python implementation of exact clustering and uncertainty estimation using the cluster trellis. This repository also reproduces four manuscript figures with Snakemake.
 
-## Install
+## Reproduce the figures
 
-From the repository root, using Python 3.11 or newer:
+From the repository root, with Pixi installed:
 
-```bash
-python -m pip install .
-```
-
-The library requires only NumPy and SciPy at runtime. You do not need Pixi, Snakemake, or the experiment data. See the [installation guide](docs/installation.md) for virtual environments and wheel installation.
-
-## Reproduce the manuscript figures
-
-The separate reproduction workflow regenerates the two clustering panels (1A and 1B) and the two TCGA reproduction heatmaps (Figures 2 and 3).
-
-With Pixi installed, run from the repository root:
-
-```bash
+```sh
 pixi install --locked
 pixi run reproduce
-pixi run verify-figures
 ```
 
-The SVGs are written to `results/paper/`. The checked-in Pixi environment targets Intel macOS (`osx-64`). See the [reproduction guide](docs/reproduction.md) for individual figure commands and data provenance.
+The Pixi lockfile targets Intel macOS (`osx-64`). Run `pixi run reproduce-dry-run` to preview the jobs. Figure 1B can take several minutes on the first run.
 
-## Library quick start
+| Output in `results/paper/` | Description | Individual command |
+| --- | --- | --- |
+| `figure_1a.svg` | Historical TCGA-BRCA clustering and subtype annotations | `pixi run figure-1a` |
+| `figure_1b.svg` | Matched B-ALL clustering: unrestricted vs. average-linkage tree | `pixi run figure-1b` |
+| `figure_2.svg` | TCGA pairwise affinities | `pixi run figure-2` |
+| `figure_3.svg` | TCGA exact pairwise log marginals | `pixi run figure-3` |
 
-Pass a symmetric affinity matrix with a zero diagonal. Positive scores favor putting a pair in the same cluster; negative scores favor separating it.
+Numerical intermediates go in `results/selected/`. The workflow runs its own input and numerical checks as part of rendering.
 
-```python
-from greenberg_clustering import fit_paper
+## Data and sources
 
-scores = [[0, 2, -1], [2, 0, -1], [-1, -1, 0]]
-model = fit_paper(scores)
+- **TCGA-BRCA:** The 11 original open-access HTSeq–FPKM-UQ expression files (not sequencing reads) are in [`resources/braca/raw/`](resources/braca/raw/). The manifest, sample mapping, and subtype annotations are in [`resources/braca/`](resources/braca/). The heatmaps recompute the affinities and marginals from expression. They do not need the published numerical transcriptions. See [Greenberg et al. (NeurIPS 2018)](https://proceedings.neurips.cc/paper_files/paper/2018/file/29c4a0e4ef7d1969a94a5f4aadd20690-Paper.pdf) and the [official supplement](https://papers.nips.cc/paper_files/paper/2018/file/29c4a0e4ef7d1969a94a5f4aadd20690-Supplemental.zip).
+- **ETV6::RUNX1 B-ALL:** Figure 1B downloads and checks the SHA-256 of the [public supplementary workbook for Li et al. (2025)](https://www.nature.com/articles/s41467-025-56229-7), caches it in [`resources/ball/`](resources/ball/), and extracts expression, metadata, and mercaptopurine records into `results/selected/etv6/source/`. The workbook contains author-standardized expression for 252 genes across 194 cases, not raw sequencing reads. The workflow filters for available age, sex, white blood cell category, and mercaptopurine measurements. It checks the nine frozen C1–C2 pairs from `resources/ball/matched_pairs.json` against exact sex and white blood cell category matching and a one-year age caliper, then verifies minimum total age gap. Keeping the frozen IDs makes the panel reproducible even if a solver finds a different tied optimum. Drug-response values annotate the figure but are not used for matching or clustering. The gene panel was selected by the authors for differences between C1 and C2, so this is reclustering, not independent subtype discovery.
 
-print(model.map_clustering().clusters)  # ((0, 1), (2,))
-print(model.pairwise_marginals())       # Co-clustering probabilities
-```
+## Use the standalone library
 
-See the [library API reference](docs/api.md) for preprocessing, MAP inference, marginal probabilities, posterior sampling, and tree-restricted inference.
+From the repository root, run `python -m pip install .` with Python 3.11 or newer. Only NumPy and SciPy are required at runtime; Snakemake and the datasets are not needed. See [LIBRARY.md](LIBRARY.md) for usage.

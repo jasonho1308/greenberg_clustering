@@ -12,7 +12,7 @@ comparisons, plotting helpers, and renderers for the four manuscript figures/pan
   project root; no raw files are bundled into either package wheel.
 
 From the repository root, `pixi run reproduce` executes the declared Snakemake
-workflow. The plotting scripts are under `scripts/figures/`. The SVG outputs
+workflow. Its preparation and plotting scripts are in `workflow/scripts/`. The SVG outputs
 and their companion files are under `results/paper/` with stems `figure_1a`,
 `figure_1b`, `figure_2`, and `figure_3`.
 Numerical intermediate files stay under `results/selected/`.

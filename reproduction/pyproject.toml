@@ -21,10 +21,6 @@ dependencies = [
 [project.optional-dependencies]
 workflow = ["snakemake>=9,<10"]
 
-[project.scripts]
-clustering-reproduce = "clustering_reproduction.figures.cli:main"
-clustering-evaluate = "clustering_reproduction.evaluation:main"
-
 [tool.hatch.build.targets.wheel]
 packages = ["src/clustering_reproduction"]
 

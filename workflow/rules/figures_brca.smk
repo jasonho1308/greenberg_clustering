@@ -16,8 +16,8 @@ rule prepare_brca:
         raw=ORIGINAL_BRCA_RAW,
         manifest=ORIGINAL_BRCA_MANIFEST,
         mapping=ORIGINAL_BRCA_MAPPING,
-        subtypes=f"{ORIGINAL_BRCA_SOURCE}/subtypes/reference_labels_primary_2018.csv",
-        script="scripts/figures/prepare_brca.py",
+        subtypes=f"{ORIGINAL_BRCA_SOURCE}/reference_labels_primary_2018.csv",
+        script="workflow/scripts/prepare_brca.py",
         code=BRCA_CODE,
     output:
         arrays="results/selected/brca11/arrays.npz",
@@ -33,7 +33,7 @@ rule figure_1a:
         arrays=rules.prepare_brca.output.arrays,
         assignments=rules.prepare_brca.output.assignments,
         metrics=rules.prepare_brca.output.metrics,
-        script="scripts/figures/figure_1a.py",
+        script="workflow/scripts/figure_1a.py",
         code=BRCA_CODE,
     output:
         png="results/paper/figure_1a.png",

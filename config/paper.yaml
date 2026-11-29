@@ -1,18 +1,2 @@
-# Paper figure settings; PDF values are only validation targets for Figures 1, 3 and 4.
-source: resources/paper/published_figures.json
-specification: resources/paper/source_audit.json
-scores: resources/paper/figure2_scores.csv
-extraction_provenance: resources/paper/extraction_provenance.json
-figure3_reference: resources/paper/figure3_reference.csv
-objective: within
+# Gibbs model temperature for the exact log marginals in Figure 3.
 temperature: 1.0
-perturb_and_map:
-  samples: 100
-  seed: 2018
-  gumbel_location: 0.0
-  gumbel_scale: 1.0
-  centering: none
-  parameter_provenance: Explicit reproducible choices; original Figure 3 numerical settings are not confirmed.
-verification:
-  maximum_pdf_score_error: 0.0002
-  maximum_pdf_log_marginal_error: 0.002

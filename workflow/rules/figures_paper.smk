@@ -5,10 +5,6 @@ PAPER_HEATMAP_INPUTS = [
     ORIGINAL_BRCA_MAPPING,
     "config/original_brca.yaml",
     "config/paper.yaml",
-    "resources/paper/extraction_provenance.json",
-    "resources/paper/published_figures.json",
-    "resources/paper/figure2_scores.csv",
-    "resources/paper/source_audit.json",
     "reproduction/src/clustering_reproduction/original_brca.py",
     "reproduction/src/clustering_reproduction/figures/paper.py",
     "src/greenberg_clustering/paper_model.py",
@@ -18,7 +14,7 @@ PAPER_HEATMAP_INPUTS = [
 rule figure_2:
     input:
         sources=PAPER_HEATMAP_INPUTS,
-        script="scripts/figures/figure_2.py",
+        script="workflow/scripts/figure_2.py",
     output:
         png="results/paper/figure_2.png",
         svg="results/paper/figure_2.svg",
@@ -36,7 +32,7 @@ rule figure_3:
     input:
         sources=PAPER_HEATMAP_INPUTS,
         core="src/greenberg_clustering/core.py",
-        script="scripts/figures/figure_3.py",
+        script="workflow/scripts/figure_3.py",
     output:
         png="results/paper/figure_3.png",
         svg="results/paper/figure_3.svg",
