@@ -8,8 +8,6 @@ From the repository root, run `python -m pip install .` with Python 3.11 or newe
 
 ## Figures and original-paper numbering
 
-The repository numbers differ from those in [Greenberg et al. (NeurIPS 2018)](https://proceedings.neurips.cc/paper_files/paper/2018/file/29c4a0e4ef7d1969a94a5f4aadd20690-Paper.pdf). Click a figure number to view the committed PNG.
-
 | Repository figure | Original paper | What it shows | Run individually |
 | --- | --- | --- | --- |
 | [1A](figures/figure_1a.png) | No corresponding figure | BRCA clustering and subtype annotations | `pixi run figure-1a` |
@@ -19,11 +17,33 @@ The repository numbers differ from those in [Greenberg et al. (NeurIPS 2018)](ht
 | [4](figures/figure_4.png) | **Figure 2** | Pairwise energies vs. exact log marginals, recomputed from BRCA expression | `pixi run figure-4` |
 | [5](figures/figure_5.png) | **Figure 3** | Fresh Perturb-and-MAP estimates vs. exact log marginals | `pixi run figure-5` |
 
-![Repository Figure 4: recreates Figure 2 of Greenberg et al.](figures/figure_4.png)
+<details>
+<summary>Figure 2 — Pairwise affinities (paper Figure 4)</summary>
 
-![Repository Figure 5: reruns the comparison in Figure 3 of Greenberg et al.](figures/figure_5.png)
+![Heatmap of TCGA pairwise affinities](figures/figure_2.png)
 
-Figure 5 follows the paper's method without using published coordinates. Both methods divide the same expression-derived affinities by their root mean square; Perturb-and-MAP then adds independent unit-scale Gumbel noise for each of 100 draws (seed 2018). These are documented reproduction choices, not confirmed settings from the original experiment. Pairs never clustered together in the draws retain probability zero and are marked separately on the log plot.
+</details>
+
+<details>
+<summary>Figure 3 — Exact log marginals (paper Figure 5)</summary>
+
+![Heatmap of exact TCGA pairwise log marginals](figures/figure_3.png)
+
+</details>
+
+<details>
+<summary>Figure 4 — Pairwise energies vs. exact log marginals (paper Figure 2)</summary>
+
+![Pairwise energies versus exact log marginals recomputed from BRCA expression](figures/figure_4.png)
+
+</details>
+
+<details>
+<summary>Figure 5 — Perturb-and-MAP vs. exact log marginals (paper Figure 3)</summary>
+
+![Fresh Perturb-and-MAP estimates versus exact log marginals](figures/figure_5.png)
+
+</details>
 
 ## Reproduce the figures
 
@@ -43,4 +63,7 @@ The workflow writes PNG and SVG files to `results/paper/` and numerical intermed
 - **TCGA-BRCA:** The 11 original open-access HTSeq–FPKM-UQ expression files (not sequencing reads) are in [`resources/braca/raw/`](resources/braca/raw/). The manifest, sample mapping, and subtype annotations are in [`resources/braca/`](resources/braca/). The heatmaps recompute the affinities and marginals from expression. They do not need the published numerical transcriptions. See [Greenberg et al. (NeurIPS 2018)](https://proceedings.neurips.cc/paper_files/paper/2018/file/29c4a0e4ef7d1969a94a5f4aadd20690-Paper.pdf) and the [official supplement](https://papers.nips.cc/paper_files/paper/2018/file/29c4a0e4ef7d1969a94a5f4aadd20690-Supplemental.zip).
 - **ETV6::RUNX1 B-ALL:** Figure 1B downloads and checks the SHA-256 of the [public supplementary workbook for Li et al. (2025)](https://www.nature.com/articles/s41467-025-56229-7), caches it in [`resources/ball/`](resources/ball/), and extracts expression, metadata, and mercaptopurine records into `results/selected/etv6/source/`. The workbook contains author-standardized expression for 252 genes across 194 cases, not raw sequencing reads. The workflow filters for available age, sex, white blood cell category, and mercaptopurine measurements. It checks the nine frozen C1–C2 pairs from `resources/ball/matched_pairs.json` against exact sex and white blood cell category matching and a one-year age caliper, then verifies minimum total age gap. Keeping the frozen IDs makes the panel reproducible even if a solver finds a different tied optimum. Drug-response values annotate the figure but are not used for matching or clustering. The gene panel was selected by the authors for differences between C1 and C2, so this is reclustering, not independent subtype discovery.
 
+## Reference
+
+Greenberg, C. S., Monath, N., Kobren, A., Flaherty, P., McGregor, A., & McCallum, A. (2018). [Compact Representation of Uncertainty in Clustering](https://proceedings.neurips.cc/paper_files/paper/2018/file/29c4a0e4ef7d1969a94a5f4aadd20690-Paper.pdf). *Advances in Neural Information Processing Systems*, 31.
 
