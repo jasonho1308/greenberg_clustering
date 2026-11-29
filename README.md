@@ -8,7 +8,7 @@ From the repository root, run `python -m pip install .` with Python 3.11 or newe
 
 ## Reproduce the figures
 
-From the repository root, with Pixi installed:
+From the repository root, with [Pixi](https://pixi.prefix.dev/latest/installation/) installed:
 
 ```sh
 pixi install 
