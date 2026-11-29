@@ -2,7 +2,7 @@
 authors = ["Ho Cheuk Hai Jason <50993239+jasonho1308@users.noreply.github.com>"]
 channels = ["conda-forge", "bioconda"]
 name = "COMP3353"
-platforms = ["osx-64"]
+platforms = ["osx-64", "linux-64", "win-64"]
 version = "0.3.0"
 
 [tasks]

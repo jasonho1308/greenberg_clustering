@@ -11,7 +11,7 @@ From the repository root, run `python -m pip install .` with Python 3.11 or newe
 From the repository root, with Pixi installed:
 
 ```sh
-pixi install --locked
+pixi install 
 pixi run reproduce
 ```
 
