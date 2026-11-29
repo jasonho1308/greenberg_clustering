@@ -43,6 +43,8 @@ From the repository root, run `python -m pip install .` with Python 3.11 or newe
 
 ![Fresh Perturb-and-MAP estimates versus exact log marginals](figures/figure_5.png)
 
+**Why it differs from the paper:** The paper does not specify enough numerical settings to reproduce the exact points. This fresh run uses RMS-scaled affinities and 100 Perturb-and-MAP draws with seed 2018. The scaling affects both axes, and the random draws affect the vertical estimates.
+
 </details>
 
 ## Reproduce the figures

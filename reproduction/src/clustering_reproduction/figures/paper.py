@@ -234,6 +234,7 @@ def figure_5(project_root: str | Path = ".", output: str | Path | None = None):
     ax.set(xlabel="Exact pairwise log marginal",
            ylabel="Perturb-and-MAP pairwise log marginal",
            title=f"Approximate vs. Exact Log Marginals\nFresh simulation ({n_samples} MAP draws)")
+    ax.set_ylim(bottom=-2.5)
     ax.legend()
     metadata.update({
         "published_figure": 3,
