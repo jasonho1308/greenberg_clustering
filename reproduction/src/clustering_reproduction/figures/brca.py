@@ -1,4 +1,4 @@
-"""5: original historical BRCA-11, with independent source subtype annotations.
+"""Figure 1A: original historical BRCA-11, with independent source subtype annotations.
 
 Preparation verifies the eleven raw historical files and recomputes only the
 partitions needed here. Rendering never reads the old results/original_brca11
@@ -29,7 +29,7 @@ from clustering_reproduction.tree_visualization import hierarchy_geometry
 
 SOURCE_DIR = Path('resources/paper/original_tcga_brca11')
 PREPARED_DIR = Path('results/selected/brca11')
-FIGURE_PATH = Path('results/paper/figure_5.png')
+FIGURE_PATH = Path('results/paper/figure_1a.png')
 REFERENCE_SHA256 = 'a2b64a035b9588571de1952f0422d533df04ae6f8517447b1789bae7fc740000'
 COLUMN_NAMES = (
     ('full_exact_MAP', 'Full exact MAP'),
@@ -218,7 +218,7 @@ def _load_prepared(directory):
     return arrays, table, metadata
 
 
-def render_5(project_root, output=FIGURE_PATH, prepared_dir=PREPARED_DIR):
+def render_1a(project_root, output=FIGURE_PATH, prepared_dir=PREPARED_DIR):
     """Render only the selected figure (+ SVG/PDF and data/verification sidecars)."""
     import matplotlib
     matplotlib.use('Agg')
@@ -299,24 +299,17 @@ def render_5(project_root, output=FIGURE_PATH, prepared_dir=PREPARED_DIR):
                 reference_band.axvline(10*x, color='white', linewidth=.8)
         for spine in reference_band.spines.values():
             spine.set_visible(False)
-        reference_band.set_xlabel('Tree leaf order only; unrestricted MAP and feature baselines do not use this tree',
-                                  fontsize=10, labelpad=13)
         handles = [Patch(facecolor=colors[i], label=f'Full MAP F{i} (n={len(block)})')
                    for i, block in enumerate(metadata['full']['MAP_clusters'])]
         handles += [plt.Line2D([0], [0], marker='D', color='none', markerfacecolor='white', markeredgecolor='black',
                               label='Full MAP block, only when a clade'),
                     plt.Line2D([0], [0], marker='o', color='none', markerfacecolor='none', markeredgecolor='black',
                               label='Restricted MAP block')]
-        fig.legend(handles=handles, loc='upper center', bbox_to_anchor=(.56, .925), ncol=3, frameon=False, fontsize=10)
+        fig.legend(handles=handles, loc='upper center', bbox_to_anchor=(.56, .87), ncol=3, frameon=False, fontsize=10)
         valid_cut = all(mask in masks for mask in full_cut)
-        fig.suptitle('Original paper BRCA-11 — verified historical expression: full exact inference vs average-tree restriction\n'
-                     f'Full MAP is a valid cut of this tree: {valid_cut}; cluster colours matched for display only',
-                     fontsize=13, y=.988)
         fig.legend(handles=[Patch(facecolor=c, label=name) for c, name in zip(SUBTYPE_COLORS, SUBTYPE_NAMES)],
                    title='External subtype annotation (separate palette)', loc='lower center',
-                   bbox_to_anchor=(.55, .035), ncol=4, frameon=False, fontsize=10, title_fontsize=10)
-        fig.text(.17, .018, 'Source: GDC / Thorsson et al. (2018), TCGASubtype.20170308.tsv; exact RNA-aliquot matches, 11/11.',
-                 fontsize=9, color='#526173')
+                   bbox_to_anchor=(.55, .075), ncol=4, frameon=False, fontsize=10, title_fontsize=10)
         fig.subplots_adjust(left=.17, right=.99, top=.81, bottom=.18, hspace=.1)
         output.parent.mkdir(parents=True, exist_ok=True)
         try:
@@ -328,7 +321,7 @@ def render_5(project_root, output=FIGURE_PATH, prepared_dir=PREPARED_DIR):
     ordered.insert(0, 'leaf_position', np.arange(1, n + 1))
     ordered.to_csv(output.with_name(output.stem + '_data.csv'), index=False)
     verification = {
-        'figure': '5', 'n_samples': n, 'unique_exact_aliquot_annotations': metadata['unique_exact_aliquot_annotations'],
+        'figure': '1a', 'n_samples': n, 'unique_exact_aliquot_annotations': metadata['unique_exact_aliquot_annotations'],
         'leaf_order': ids[leaves].tolist(), 'displayed_subtypes': ordered.reference_subtype.tolist(),
         'hierarchy_method': 'average', 'full_MAP_is_tree_cut': valid_cut,
         'inference_refitted': True, 'raw_data_recomputed': True,
@@ -361,4 +354,4 @@ def figure_cli(argv=None):
     parser.add_argument('--output', type=Path, default=FIGURE_PATH)
     parser.add_argument('--prepared-dir', type=Path, default=PREPARED_DIR)
     args = parser.parse_args(argv)
-    print(json.dumps(render_5(args.project_root, args.output, args.prepared_dir), indent=2, allow_nan=False))
+    print(json.dumps(render_1a(args.project_root, args.output, args.prepared_dir), indent=2, allow_nan=False))

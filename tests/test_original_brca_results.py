@@ -264,7 +264,6 @@ def test_original_brca_configuration_and_pixi_tasks():
     assert configuration == {'top_genes': 3000, 'epsilon': 1e-16, 'log_base': 2,
                              'graph_neighbors': 3, 'baseline_seed': 3353}
     tasks = tomllib.loads((project / 'pixi.toml').read_text())['tasks']
-    assert tasks['figure-5'] == 'snakemake --cores 1 --scheduler greedy --rerun-incomplete figure_5'
+    assert tasks['figure-1a'] == 'snakemake --cores 1 --scheduler greedy --rerun-incomplete figure_1a'
     assert tasks['reproduce-dry-run'].endswith('--dry-run')
-    assert not tasks['reproduce'].endswith(' paper_all')
     assert 'subtypes' not in tasks and 'trees' not in tasks

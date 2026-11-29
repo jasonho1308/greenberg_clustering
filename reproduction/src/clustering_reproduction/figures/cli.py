@@ -6,18 +6,21 @@ from pathlib import Path
 import subprocess
 import sys
 
-FIGURE_IDS = ('1', '2', '3', '4', '5', '6', '7', '8')
+FIGURE_IDS = ('1a', '1b', '2', '3')
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('figures', nargs='*', choices=FIGURE_IDS,
-                        help='Figure IDs; omit to reproduce all eight retained figures.')
+    parser.add_argument('figures', nargs='*', type=str.lower, metavar='FIGURE',
+                        help='Figure IDs (1a, 1b, 2, 3); omit to reproduce all four.')
     parser.add_argument('--project-root', type=Path, default=Path.cwd())
     parser.add_argument('--cores', type=int, default=1)
     parser.add_argument('--dry-run', action='store_true')
     parser.add_argument('--force', action='store_true', help='Recompute all required inputs and figures.')
     args = parser.parse_args(argv)
+    for identifier in args.figures:
+        if identifier not in FIGURE_IDS:
+            parser.error(f'unknown figure {identifier!r}; choose from {", ".join(FIGURE_IDS)}')
     project = args.project_root.resolve()
     snakefile = project / 'workflow/Snakefile'
     if not snakefile.is_file():

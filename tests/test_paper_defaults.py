@@ -1,5 +1,6 @@
 """Default paper model and orchestration must not revert to legacy settings."""
 from pathlib import Path
+import re
 import subprocess
 import sys
 
@@ -32,10 +33,10 @@ def test_appendix_signed_agreement_and_within_gibbs_differ_only_by_constant():
 
 def test_unqualified_snakemake_default_targets_exact_selected_figures():
     result=subprocess.run([sys.executable,'-m','snakemake','--dag','--cores','1'],cwd=ROOT,capture_output=True,text=True,check=True)
-    for identifier in ('1','2','3','4','5','6','7','8'):
-        assert 'figure_'+identifier in result.stdout
-    for removed in ('paper_figures','subtype_trees','tcga_all','full_inference_all'):
-        assert removed not in result.stdout
-    assert 'tcga_all' not in result.stdout
-    assert 'discover' not in result.stdout
-    assert 'label = "all"' in result.stdout
+    labels = re.findall(r'label\s*=\s*"([^"\n]+)"', result.stdout)
+    assert sorted(label for label in labels if label.startswith('figure_')) == [
+        'figure_1a', 'figure_1b', 'figure_2', 'figure_3',
+    ]
+    assert not {'paper_figures', 'subtype_trees', 'tcga_all', 'full_inference_all',
+                'discover', 'prepare_etv6_inference'} & set(labels)
+    assert 'all' in labels

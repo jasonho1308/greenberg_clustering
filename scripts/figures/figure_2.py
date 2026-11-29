@@ -1,4 +1,4 @@
-"""Render only selected paper figure 2."""
+"""Render manuscript Figure 2: the reproduced TCGA affinities."""
 from clustering_reproduction.figures.paper import main
 
 

@@ -1,4 +1,4 @@
-"""Contract tests for selected 8; never launch the exponential n=18 fit."""
+"""Contract tests for Figure 1B; never launch the exponential n=18 fit."""
 import importlib
 import json
 from pathlib import Path
@@ -49,7 +49,7 @@ def test_all_numerical_outputs_are_declared_without_graphs():
     for name in PREPARE_OUTPUTS + INFERENCE_OUTPUTS:
         assert name in rules
         assert Path(name).suffix not in ('.png', '.svg', '.pdf')
-    assert 'rule figure_8:' in rules
+    assert 'rule figure_1b:' in rules
     assert 'rule prepare_matched18:' in rules and 'rule infer_matched18:' in rules
 
 
@@ -65,13 +65,17 @@ def test_fresh_inference_matches_historical_results():
 def test_standalone_renderer_writes_only_selected_formats(tmp_path):
     if not (ROOT / RESULT / 'inference_verification.json').exists():
         pytest.skip('run prepare_matched18 and infer_matched18 first')
-    output = tmp_path / '8.png'
-    command = [sys.executable, str(ROOT / 'scripts/figures/figure_8.py'), '--project-root', str(ROOT), '--output', str(output)]
+    output = tmp_path / 'figure_1b.png'
+    command = [sys.executable, str(ROOT / 'scripts/figures/figure_1b.py'), '--project-root', str(ROOT), '--output', str(output)]
     process = subprocess.run(command, cwd=tmp_path, check=True, capture_output=True, text=True)
     result = json.loads(process.stdout)
     assert result['n_patients'] == 18 and result['tree_support_checked']
-    assert {p.name for p in tmp_path.iterdir()} == {'8.png', '8.svg', '8.pdf'}
+    assert {p.name for p in tmp_path.iterdir()} == {'figure_1b.png', 'figure_1b.svg', 'figure_1b.pdf'}
     text = [''.join(t.itertext()) for t in ET.parse(output.with_suffix('.svg')).iter('{http://www.w3.org/2000/svg}text')]
     ids = json.loads((ROOT / DESIGN / 'analysis_plan.json').read_text())['selected_IDs']
     assert all(text.count(sid) == 1 for sid in ids)
+    assert 'Normalized mercaptopurine LC50' in text
+    assert not any(t.startswith(('ETV6::RUNX1 B-ALL:', 'Full MAP is a valid cut', 'Selection:',
+                                 'C1/C2 labels define', 'The 252 source genes', 'Dendrogram is display',
+                                 'LC50 is an ex vivo')) for t in text)
     assert output.stat().st_size > 100_000

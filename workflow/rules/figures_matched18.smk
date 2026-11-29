@@ -1,4 +1,4 @@
-"""Selected 8: frozen preparation -> fresh numerical inference -> one figure.
+"""Figure 1B: frozen preparation -> fresh numerical inference -> one figure.
 
 All paths are project-root relative. Include from workflow/Snakefile; this file
 also runs standalone with --snakefile workflow/rules/figures_matched18.smk.
@@ -70,18 +70,18 @@ rule infer_matched18:
         "python {input.adapter:q} --project-root . --stage inference > {log:q} 2>&1"
 
 
-rule figure_8:
+rule figure_1b:
     input:
         numerical=MATCHED18_NUMERICAL_OUTPUTS,
         renderer="reproduction/src/clustering_reproduction/figures/matched18.py",
         helpers=["reproduction/src/clustering_reproduction/full_inference_comparison.py", "reproduction/src/clustering_reproduction/tree_visualization.py", "src/greenberg_clustering/large.py", "reproduction/src/clustering_reproduction/evaluation.py", "src/greenberg_clustering/core.py"],
-        adapter="scripts/figures/figure_8.py"
+        adapter="scripts/figures/figure_1b.py"
     output:
-        png="results/paper/figure_8.png",
-        svg="results/paper/figure_8.svg",
-        pdf="results/paper/figure_8.pdf"
+        png="results/paper/figure_1b.png",
+        svg="results/paper/figure_1b.svg",
+        pdf="results/paper/figure_1b.pdf"
     log:
-        "logs/selected/matched18/figure_8.log"
+        "logs/selected/matched18/figure_1b.log"
     threads: 1
     resources:
         mem_mb=512

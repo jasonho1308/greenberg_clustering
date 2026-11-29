@@ -7,27 +7,19 @@ from snakemake.utils import min_version
 min_version("9.0")
 configfile: "config/figures.yaml"
 
-EXPECTED_FIGURES = {"1", "2", "3", "4", "5", "6", "7", "8"}
-if set(config["figures"]) != EXPECTED_FIGURES:
-    raise ValueError("config/figures.yaml must contain exactly the final eight-figure keep-list")
-SELECTED_PNGS = [config["figures"][identifier]["output"] for identifier in sorted(EXPECTED_FIGURES)]
+FIGURE_IDS = ("1a", "1b", "2", "3")
+if set(config["figures"]) != set(FIGURE_IDS):
+    raise ValueError("config/figures.yaml must contain exactly manuscript figures 1a, 1b, 2, and 3")
+SELECTED_SVGS = [config["figures"][identifier]["output"] for identifier in FIGURE_IDS]
 
 rule all:
     input:
-        SELECTED_PNGS
+        SELECTED_SVGS
     default_target: True
 
 rule selected_figures:
     input:
-        SELECTED_PNGS
-
-rule paper_all:
-    input:
-        [config["figures"][identifier]["output"] for identifier in ("1", "2", "3", "4")]
-
-rule presentation_all:
-    input:
-        [config["figures"][identifier]["output"] for identifier in ("5", "6", "7", "8")]
+        SELECTED_SVGS
 
 ORIGINAL_BRCA_SOURCE = "resources/paper/original_tcga_brca11"
 ORIGINAL_BRCA_MAPPING = f"{ORIGINAL_BRCA_SOURCE}/sample_mapping.json"
@@ -39,5 +31,5 @@ ORIGINAL_BRCA_RAW = [
 
 include: "rules/figures_paper.smk"
 include: "rules/figures_brca.smk"
-include: "rules/figures_etv6.smk"
+include: "rules/etv6_analysis.smk"
 include: "rules/figures_matched18.smk"

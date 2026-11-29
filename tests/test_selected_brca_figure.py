@@ -88,7 +88,8 @@ def test_render_is_single_figure_with_preserved_annotations(rebuilt, monkeypatch
     monkeypatch.setattr(brca, 'fit_full', no_refitting)
     monkeypatch.setattr(brca, 'load_original', no_refitting)
     before = plt.get_fignums()
-    verification = brca.render_5(root)
+    verification = brca.render_1a(root)
+    assert verification['figure'] == '1a'
     assert plt.get_fignums() == before
     output = root / brca.FIGURE_PATH
     assert set(p.name for p in output.parent.iterdir()) == {
@@ -96,11 +97,13 @@ def test_render_is_single_figure_with_preserved_annotations(rebuilt, monkeypatch
         output.stem + '_data.csv', output.stem + '_verification.json',
     }
     with Image.open(output) as image:
-        assert image.size == (3163, 2522)
+        image.verify()
     svg = output.with_suffix('.svg').read_text()
     assert 'External subtype annotation (separate palette)' in svg
-    assert 'exact RNA-aliquot matches, 11/11.' in svg
-    assert 'Full MAP is a valid cut of this tree: True' in svg
+    assert 'Original paper BRCA-11' not in svg
+    assert 'Full MAP is a valid cut' not in svg
+    assert 'exact RNA-aliquot matches' not in svg
+    assert 'Tree leaf order only' not in svg
     table = pd.read_csv(output.with_name(output.stem + '_data.csv'), dtype={'sample_id': str})
     assert table.sample_id.tolist() == EXPECTED_LEAVES
     assert table.reference_subtype.tolist() == [
@@ -108,6 +111,7 @@ def test_render_is_single_figure_with_preserved_annotations(rebuilt, monkeypatch
         'Luminal A', 'Luminal A', 'Luminal A', 'Basal-like', 'Basal-like', 'Basal-like',
     ]
     assert verification['unique_exact_aliquot_annotations'] == 11
+    assert verification['full_MAP_is_tree_cut'] is True
     assert verification['outputs'] == [str(brca.FIGURE_PATH.with_suffix('.' + ext)) for ext in ('png', 'svg', 'pdf')]
 
 

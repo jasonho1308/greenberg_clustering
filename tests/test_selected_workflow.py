@@ -2,33 +2,54 @@
 from pathlib import Path
 import hashlib
 import json
+import re
 import subprocess
 import sys
 
 import numpy as np
+import pytest
 import yaml
 
 from greenberg_clustering import ClusterTrellis, TreeTrellis, fit_paper, preprocess_expression, perturb_and_map
-from clustering_reproduction.figures.cli import FIGURE_IDS
+from clustering_reproduction.figures import cli
 from greenberg_clustering.large import fit_hierarchy
 from greenberg_clustering.supports import hierarchical_tree, paired_atom_sparse
 
 ROOT = Path(__file__).resolve().parents[1]
-EXPECTED_IDS = {'1', '2', '3', '4', '5', '6', '7', '8'}
+EXPECTED_IDS = {'1a', '1b', '2', '3'}
 
 
 def test_final_selection_is_exact_and_each_has_distinct_script_and_rule():
     selected = yaml.safe_load((ROOT / 'config/figures.yaml').read_text())['figures']
-    assert set(selected) == EXPECTED_IDS == set(FIGURE_IDS)
-    assert len({row['output'] for row in selected.values()}) == 8
-    assert len({row['script'] for row in selected.values()}) == 8
-    assert len({row['rule'] for row in selected.values()}) == 8
+    assert set(selected) == EXPECTED_IDS == set(cli.FIGURE_IDS)
+    expected_rules = {f'figure_{identifier}' for identifier in EXPECTED_IDS}
+    assert {path.stem for path in (ROOT / 'scripts/figures').glob('figure_*.py')} == expected_rules
+    rule_files = (ROOT / 'workflow/rules').glob('*.smk')
+    rules = [rule for path in rule_files for rule in re.findall(r'^rule (figure_\w+):', path.read_text(), re.M)]
+    assert sorted(rules) == sorted(expected_rules)
     for identifier, row in selected.items():
         assert row['rule'] == 'figure_' + identifier
         assert row['script'] == f'scripts/figures/figure_{identifier}.py'
         assert (ROOT / row['script']).is_file()
-        assert row['output'] == f'results/paper/figure_{identifier}.png'
-    assert 'Digitized published reference' in selected['2']['scope']
+        assert row['output'] == f'results/paper/figure_{identifier}.svg'
+
+
+def test_reproduction_cli_accepts_panels_and_defaults_to_all(monkeypatch):
+    calls = []
+
+    def run(command, *, check):
+        calls.append(command)
+        return subprocess.CompletedProcess(command, 0)
+
+    monkeypatch.setattr(cli.subprocess, 'run', run)
+    assert cli.main(['--project-root', str(ROOT)]) == 0
+    assert cli.main(['--project-root', str(ROOT), '1A', '3']) == 0
+    assert not any(arg.startswith('figure_') for arg in calls[0])
+    assert calls[1][-2:] == ['figure_1a', 'figure_3']
+    with pytest.raises(SystemExit) as exc:
+        cli.main(['8', '--project-root', str(ROOT)])
+    assert exc.value.code == 2
+    assert len(calls) == 2
 
 
 def test_paper_algorithm_sources_are_byte_identical_to_precleanup():

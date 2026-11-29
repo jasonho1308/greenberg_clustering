@@ -1,4 +1,4 @@
-"""Read back the final eight-figure workflow and protected source files."""
+"""Verify the four manuscript figures and check protected source files."""
 from __future__ import annotations
 
 import argparse
@@ -10,7 +10,8 @@ import xml.etree.ElementTree as ET
 from PIL import Image
 import yaml
 
-EXPECTED_IDS = {'1', '2', '3', '4', '5', '6', '7', '8'}
+EXPECTED_IDS = {'1a', '1b', '2', '3'}
+PDF_IDS = {'1a', '1b'}
 
 
 def verify(project):
@@ -21,10 +22,13 @@ def verify(project):
     paths = [item['output'] for item in selected.values()]
     if len(paths) != len(set(paths)):
         raise AssertionError('Duplicate selected output')
-    actual_pngs = {str(path.relative_to(project)) for path in (project / 'results').rglob('*.png')}
-    if actual_pngs != set(paths):
-        raise AssertionError({'missing_figures': sorted(set(paths) - actual_pngs),
-                              'unexpected_figures': sorted(actual_pngs - set(paths))})
+    expected_plots = set(paths) | {f'results/paper/figure_{identifier}.png' for identifier in EXPECTED_IDS}
+    expected_plots |= {f'results/paper/figure_{identifier}.pdf' for identifier in PDF_IDS}
+    actual_plots = {str(path.relative_to(project)) for path in (project / 'results/paper').iterdir()
+                    if path.is_file() and path.suffix.lower() in {'.png', '.svg', '.pdf'}}
+    if actual_plots != expected_plots:
+        raise AssertionError({'missing_figures': sorted(expected_plots - actual_plots),
+                              'unexpected_figures': sorted(actual_plots - expected_plots)})
     rows = []
     for identifier, item in selected.items():
         script = project / item['script']
@@ -32,17 +36,17 @@ def verify(project):
             raise AssertionError(f'{identifier}: missing source script or script hidden in outputs')
         if item['rule'] != 'figure_' + identifier:
             raise AssertionError(f'{identifier}: rule identity mismatch')
-        output = project / item['output']
-        if output != project / 'results/paper' / f'figure_{identifier}.png':
+        svg = project / item['output']
+        if svg != project / 'results/paper' / f'figure_{identifier}.svg':
             raise AssertionError(f'{identifier}: plot must be in results/paper with numbered name')
+        output = svg.with_suffix('.png')
         with Image.open(output) as image:
             image.load()
             width, height = image.size
             if width < 100 or height < 100:
                 raise AssertionError(f'{identifier}: invalid rendered dimensions')
-        svg = output.with_suffix('.svg')
         tree = ET.parse(svg)
-        if not tree.getroot().tag.endswith('svg'):
+        if tree.getroot().tag != '{http://www.w3.org/2000/svg}svg':
             raise AssertionError(f'{identifier}: malformed SVG')
         pdf = output.with_suffix('.pdf')
         if pdf.exists() and not pdf.read_bytes().startswith(b'%PDF'):

@@ -1,4 +1,4 @@
-"""8 only: matched-18 unrestricted MAP versus average-tree comparison.
+"""Figure 1B: matched-18 unrestricted MAP versus average-tree comparison.
 
 Importing this module creates no figure. Numerical inference is an independent
 workflow stage; rendering reads its arrays and writes only PNG/SVG/PDF.
@@ -103,20 +103,12 @@ def render(project_root, output):
         bottom.tick_params(axis='x', length=0, pad=7)
         handles = [Patch(facecolor=colors[j], label=f'Full MAP F{j} (n={len(block)})') for j, block in enumerate(summary['full']['clusters'])]
         handles += [plt.Line2D([0], [0], marker='D', color='none', markerfacecolor='white', markeredgecolor='black', label='Full MAP block, only when a clade'), plt.Line2D([0], [0], marker='o', color='none', markerfacecolor='none', markeredgecolor='black', label='Restricted MAP block')]
-        fig.suptitle(f'ETV6::RUNX1 B-ALL: unrestricted full-exact inference on 18 clinically matched patients\nFull MAP vs {hierarchy}-tree restriction; fixed 9 C1 / 9 C2 pairs; temperature 1', fontsize=17, y=.987)
-        fig.legend(handles=handles, loc='upper center', bbox_to_anchor=(.57, .929), ncol=min(4, len(handles)), frameon=False, fontsize=10.5)
-        c = summary['tree_comparisons'][hierarchy]
-        fig.text(.19, .867, f'Full MAP is a valid cut of this tree: {c["unrestricted_MAP_is_valid_tree_cut"]}   |   Tree vs full MAP ARI: {c["restricted_MAP_vs_full_ARI"]:.3f}   |   Retained full posterior mass: {c["retained_full_posterior_mass"]:.3g}', fontsize=11, color='#34495E')
+        fig.legend(handles=handles, loc='upper center', bbox_to_anchor=(.57, .89), ncol=min(4, len(handles)), frameon=False, fontsize=10.5)
         fig.subplots_adjust(left=.19, right=.985, top=.83, bottom=.32)
-        fig.text(.19, .145, 'Selection: exact sex / presenting WBC-category matching; minimum total age gap. No expression or response-value selection.', fontsize=10, color='#526173')
-        fig.text(.19, .118, 'C1/C2 labels define the matched sample design and evaluation, not local clustering or K selection. Colours aligned for display only.', fontsize=10, color='#526173')
-        fig.text(.19, .091, 'The 252 source genes were selected for C1/C2 differential expression: this is label-conditioned reclustering, not new-subtype validation.', fontsize=10, color='#526173')
-        fig.text(.19, .064, 'Dendrogram is display scaffolding for full exact inference; unrestricted MAP does not use it. Source: Li et al., Nat Commun 16:1153 (2025).', fontsize=10, color='#526173')
-        fig.text(.19, .037, 'LC50 is an ex vivo assay annotation, not clinical treatment outcome; lower normalized LC50 means greater sensitivity.', fontsize=10, color='#526173')
         cax = fig.add_axes([.70, .205, .28, .013]); fig.colorbar(image, cax=cax, orientation='horizontal', label='Normalized mercaptopurine LC50')
         try:
             for ext in ['png', 'svg', 'pdf']:
-                fig.savefig(output.with_suffix('.' + ext), dpi=220, facecolor='white')
+                fig.savefig(output.with_suffix('.' + ext), dpi=220, facecolor='white', bbox_inches='tight')
         finally:
             plt.close(fig)
     return {'n_patients': n, 'n_nodes': len(masks), 'tree_support_checked': True,

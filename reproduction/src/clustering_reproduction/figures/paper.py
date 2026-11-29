@@ -1,8 +1,6 @@
-"""Render selected figures from the original BRCA-11 expression files.
+"""Render the two affinity and marginal heatmaps from historical BRCA-11 expression.
 
-Repository Figures 1, 3 and 4 use expression-derived affinities; published
-scores and marginals are verification targets only. Repository Figure 2 is a
-redraw of digitized published coordinates, not a simulation.
+Published scores and marginals are verification targets only.
 """
 from __future__ import annotations
 
@@ -23,10 +21,8 @@ import yaml
 
 
 DEFAULT_OUTPUTS = {
-    "1": "results/paper/figure_1.png",
     "2": "results/paper/figure_2.png",
     "3": "results/paper/figure_3.png",
-    "4": "results/paper/figure_4.png",
 }
 
 
@@ -247,7 +243,7 @@ def _score_context(project_root, *, inference=False):
     return root, labels, scores, logs, metadata
 
 
-def _save(fig, root, output, figure_id, metadata, *, bbox_inches=None):
+def _save(fig, root, output, figure_id, metadata):
     output = Path(output) if output is not None else Path(DEFAULT_OUTPUTS[figure_id])
     output = output if output.is_absolute() else root / output
     if output.suffix.lower() != ".png":
@@ -256,8 +252,8 @@ def _save(fig, root, output, figure_id, metadata, *, bbox_inches=None):
     output.parent.mkdir(parents=True, exist_ok=True)
     svg = output.with_suffix(".svg")
     try:
-        fig.savefig(output, dpi=180, bbox_inches=bbox_inches)
-        fig.savefig(svg, bbox_inches=bbox_inches)
+        fig.savefig(output, dpi=180)
+        fig.savefig(svg)
     finally:
         plt.close(fig)
     image = mpimg.imread(output)
@@ -280,84 +276,22 @@ def _save(fig, root, output, figure_id, metadata, *, bbox_inches=None):
     return metadata
 
 
-def figure_1(project_root: str | Path = ".", output: str | Path | None = None):
-    """Paper Figure 2: expression-derived energies versus exact log marginals."""
-    root, labels, scores, logs, metadata = _score_context(project_root, inference=True)
-    assert logs is not None
-    ix = np.triu_indices(len(labels), 1)
-    fig = plt.figure(figsize=PAPER_SIZE)
-    ax = fig.add_axes((.125, .11, .775, .77))
-    highlighted = [("74ca", "62da", "#66c2a5"), ("74ca", "d6fa", "#d53e4f"),
-                   ("62da", "d6fa", "#fdae61")]
-    excluded = {tuple(sorted((labels.index(a), labels.index(b)))) for a, b, _ in highlighted}
-    regular = [(i, j) for i, j in zip(*ix) if (i, j) not in excluded]
-    series = [(regular, ax.scatter([scores[i, j] for i, j in regular],
-                                  [logs[i, j] for i, j in regular], s=36, color="#3288bd", linewidths=1))]
-    for a, b, color in highlighted:
-        i, j = labels.index(a), labels.index(b)
-        artist = ax.scatter(scores[i, j], logs[i, j], marker="*", s=36, color=color,
-                            linewidths=1.5, label=f"{a} & {b}", zorder=4)
-        series.append(([(i, j)], artist))
-    for pairs, artist in series:
-        np.testing.assert_array_equal(artist.get_offsets(),
-                                      [[scores[i, j], logs[i, j]] for i, j in pairs])
-    metadata["figure_status"] = "energies and exact log marginals recomputed from original BRCA-11 expression"
-    # Read the axis bounds from the PDF's spine locations; don't fit them.
-    ax.set(xticks=np.arange(-100, 101, 50), yticks=np.arange(-600, 1, 100),
-           xlim=(-119.251, 142.300), ylim=(-695.732, 39.381))
-    ax.tick_params(labelsize=10, labelfontfamily=PAPER_FONT)
-    ax.set_xlabel("Pairwise Log Energies", fontsize=10, fontfamily=PAPER_FONT)
-    ax.set_ylabel("Pairwise Log Marginals", fontsize=10, fontfamily=PAPER_FONT)
-    ax.set_title("Pairwise Energies and Marginals", fontsize=12, fontfamily=PAPER_FONT)
-    ax.legend(loc="lower right", prop={"family": PAPER_FONT, "size": 10})
-    ax.spines[["top", "right"]].set_visible(False)
-    return _save(fig, root, output, "1", metadata)
-
-
 def figure_2(project_root: str | Path = ".", output: str | Path | None = None):
-    """Figure 3: digitized published reference, explicitly NOT a simulation."""
-    root, cfg, paths, metadata = _context(project_root, (
-        "figure3_reference", "extraction_provenance"))
-    reference = pd.read_csv(paths["figure3_reference"])
-    values = reference[["x", "y"]].to_numpy()
-    expected = metadata["extraction_provenance"]["figure3_reference_point_count"]
-    if len(values) != expected or not np.isfinite(values).all():
-        raise ValueError("invalid digitized Figure 3 reference coordinates")
-    fig, ax = plt.subplots(figsize=(8, 5), layout="constrained")
-    artist = ax.scatter(reference.x, reference.y, s=27, color="#1f77b4")
-    np.testing.assert_array_equal(artist.get_offsets(), values)
-    ax.set(xlabel="Published exact pairwise log marginal",
-           ylabel="Published approximate pairwise log marginal",
-           xlim=(-4.75, .15), ylim=(-2.55, -.2),
-           title="Figure 3 — digitized published reference, NOT a new simulation")
-    metadata.update({
-        "data_kind": "digitized published Figure 3 reference coordinates",
-        "figure_status": "digitized published reference, NOT a new simulation",
-        "new_simulation": False, "inference_executed": False,
-        "original_figure3_settings_confirmed": False,
-        "n_points": len(reference), "reference_coordinates": values.tolist(),
-        "verification": {"plotted_coordinates_equal_digitized_reference": True,
-                         "point_count_matches_extraction_provenance": True},
-    })
-    return _save(fig, root, output, "2", metadata, bbox_inches="tight")
-
-
-def figure_3(project_root: str | Path = ".", output: str | Path | None = None):
     """Paper Figure 4: pairwise energies recomputed from original expression."""
     root, labels, scores, _, metadata = _score_context(project_root)
     fig = heatmap(scores, labels)
     metadata["figure_status"] = "pairwise energies recomputed from original BRCA-11 expression"
     metadata["verification"]["plotted_matrix_equal_expression_scores"] = True
-    return _save(fig, root, output, "3", metadata)
+    return _save(fig, root, output, "2", metadata)
 
 
-def figure_4(project_root: str | Path = ".", output: str | Path | None = None):
+def figure_3(project_root: str | Path = ".", output: str | Path | None = None):
     """Paper Figure 5: exact log marginals recomputed from original expression."""
     root, labels, _, logs, metadata = _score_context(project_root, inference=True)
     assert logs is not None
     fig = heatmap(logs, labels, log=True)
     metadata["figure_status"] = "exact log marginals recomputed from original BRCA-11 expression"
-    return _save(fig, root, output, "4", metadata)
+    return _save(fig, root, output, "3", metadata)
 
 
 def main(figure_id, argv=None):

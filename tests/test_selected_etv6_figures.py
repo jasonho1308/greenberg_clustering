@@ -4,18 +4,14 @@ import hashlib
 import json
 from pathlib import Path
 import shutil
-import subprocess
-import sys
 
 import numpy as np
 import pandas as pd
-from PIL import Image
 import pytest
 
 from clustering_reproduction.experiments.etv6 import (
     WORKBOOK, WORKBOOK_SHA256, prepare_data, read_xlsx,
 )
-from clustering_reproduction.figures.etv6 import render_6
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -85,23 +81,3 @@ def test_source_feature_values_and_order_unchanged(prepared):
     assert plan['feature_selection_uses_source_C1_C2_labels'] is True
     assert not plan['full_exact_feasibility']['feasible_under_safety_limit']
     assert not (root / 'resources/subtypes').exists()
-
-
-def test_6_renders_only_requested_figure_formats(prepared):
-    root, _ = prepared
-    output = root / 'render/6.png'
-    render_6(root, output)
-    with Image.open(output) as image:
-        assert image.size == (3600, 2040)
-    assert {p.name for p in output.parent.iterdir()} == {'6.png', '6.svg', '6.pdf'}
-    assert '<svg' in output.with_suffix('.svg').read_text()
-    assert output.with_suffix('.pdf').read_bytes().startswith(b'%PDF')
-
-
-@pytest.mark.parametrize('name', ['figure_6.py', 'figure_7.py', 'prepare_etv6.py'])
-def test_standalone_scripts_import_outside_project(name, tmp_path):
-    result = subprocess.run([sys.executable, str(ROOT / 'scripts/figures' / name), '--help'],
-                            cwd=tmp_path, capture_output=True, text=True)
-    assert result.returncode == 0, result.stderr
-    assert '--project-root' in result.stdout
-    assert ('--stage' if name == 'prepare_etv6.py' else '--output') in result.stdout

@@ -1,4 +1,4 @@
-"""Render only selected paper figure 3."""
+"""Render manuscript Figure 3: the reproduced TCGA log marginals."""
 from clustering_reproduction.figures.paper import main
 
 

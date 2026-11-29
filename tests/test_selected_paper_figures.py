@@ -25,11 +25,11 @@ def test_published_coordinates_only_validate_expression_derived_values(tmp_path)
     frame = pd.read_csv(ROOT / "resources/paper/figure2_scores.csv")
     reference = project / "resources/paper/figure2_scores.csv"
     frame.to_csv(reference, index=False)
-    original = paper.figure_1(project, tmp_path / "original.png")
+    original = paper.figure_3(project, tmp_path / "original.png")
     frame["score"] += .00001
     frame["published_log_pair_reference"] += .0001
     frame.to_csv(reference, index=False)
-    shifted = paper.figure_1(project, tmp_path / "shifted.png")
+    shifted = paper.figure_3(project, tmp_path / "shifted.png")
 
     assert original["score_matrix"] == shifted["score_matrix"]
     assert original["log_marginal_matrix"] == shifted["log_marginal_matrix"]
@@ -38,7 +38,7 @@ def test_published_coordinates_only_validate_expression_derived_values(tmp_path)
     assert np.min(original["log_marginal_matrix"]) < -660  # no probability underflow
 
 
-@pytest.mark.parametrize("figure_id", ["1", "2", "3", "4"])
+@pytest.mark.parametrize("figure_id", ["2", "3"])
 def test_distinct_cli_from_unrelated_working_directory(tmp_path, figure_id):
     output = tmp_path / f"{figure_id}.png"
     process = subprocess.run(
@@ -51,57 +51,33 @@ def test_distinct_cli_from_unrelated_working_directory(tmp_path, figure_id):
     assert stored["figure_id"] == figure_id == printed["figure_id"]
     assert stored["render_verification"]["plot_values_equal_source_arrays"]
     actual = mpimg.imread(output)
-    expected_size = [1460, 920] if figure_id == "2" else [1152, 864]
+    expected_size = [1152, 864]
     assert stored["render_verification"]["png_size_pixels"] == expected_size
     assert [actual.shape[1], actual.shape[0]] == expected_size
     svg = output.with_suffix(".svg").read_text()
     assert "<svg" in svg
     assert {p.name for p in tmp_path.iterdir()} == {
         f"{figure_id}.png", f"{figure_id}.svg", f"{figure_id}.verification.json"}
+    assert stored["original_expression_reproduced"]
+    assert stored["published_values_used_only_for_validation"]
+    assert len(stored["original_files_verified"]) == 11
+    assert all(file["md5_verified"] and file["size_verified"] for file in stored["original_files_verified"])
+    assert stored["preprocessing"]["n_selected_features"] == 3000
+    assert stored["verification"]["figure2_vector_scores"]["max_absolute_error_pdf_points"] < .0001
+    assert stored["verification"]["figure4_rounded_scores"]["rounded_to_one_decimal_equal"]
+    frame = pd.read_csv(ROOT / "resources/paper/figure2_scores.csv")
+    scores = np.asarray(stored["score_matrix"])[frame.i, frame.j]
+    assert not np.array_equal(scores, frame.score)
     if figure_id == "2":
-        assert stored["new_simulation"] is False
-        assert stored["inference_executed"] is False
-        assert stored["n_points"] == 55
-        assert "NOT a new simulation" in svg
-        assert stored["original_expression_reproduced"] is False
+        assert "log_marginal_matrix" not in stored
+        assert stored["verification"]["plotted_matrix_equal_expression_scores"]
+        assert "<!-- Similarity -->" in svg
     else:
-        assert stored["original_expression_reproduced"]
-        assert stored["published_values_used_only_for_validation"]
-        assert len(stored["original_files_verified"]) == 11
-        assert all(file["md5_verified"] and file["size_verified"] for file in stored["original_files_verified"])
-        assert stored["preprocessing"]["n_selected_features"] == 3000
-        assert stored["verification"]["figure2_vector_scores"]["max_absolute_error_pdf_points"] < .0001
-        assert stored["verification"]["figure4_rounded_scores"]["rounded_to_one_decimal_equal"]
-        frame = pd.read_csv(ROOT / "resources/paper/figure2_scores.csv")
-        scores = np.asarray(stored["score_matrix"])[frame.i, frame.j]
-        assert not np.array_equal(scores, frame.score)
-        if figure_id == "3":
-            assert "log_marginal_matrix" not in stored
-            assert stored["verification"]["plotted_matrix_equal_expression_scores"]
-        else:
-            assert stored["verification"]["figure2_vector_reference"]["max_absolute_error_pdf_points"] < .0001
-            assert stored["verification"]["figure5_rounded_reference"]["rounded_to_one_decimal_equal"]
-        if figure_id == "1":
-            assert "<!-- Pairwise Energies and Marginals -->" in svg
-        elif figure_id == "3":
-            assert "<!-- Similarity -->" in svg
-        else:
-            assert "<!-- Log Marginal Prob -->" in svg
-            assert svg.count("<!-- -0.0 -->") == 2
-            assert stored["verification"]["figure5_rounded_reference"]["signed_zeros_equal"]
-
-
-def test_reference_renderer_never_calls_numerical_model(tmp_path, monkeypatch):
-    import greenberg_clustering.paper_model as model
-
-    def forbidden(*args, **kwargs):
-        raise AssertionError("reference renderer must not infer or simulate")
-
-    monkeypatch.setattr(model, "fit_paper", forbidden)
-    monkeypatch.setattr(model, "perturb_and_map", forbidden)
-    metadata = paper.figure_2(ROOT, tmp_path / "reference.png")
-    assert metadata["figure_status"] == "digitized published reference, NOT a new simulation"
-    assert metadata["verification"]["plotted_coordinates_equal_digitized_reference"]
+        assert stored["verification"]["figure2_vector_reference"]["max_absolute_error_pdf_points"] < .0001
+        assert stored["verification"]["figure5_rounded_reference"]["rounded_to_one_decimal_equal"]
+        assert "<!-- Log Marginal Prob -->" in svg
+        assert svg.count("<!-- -0.0 -->") == 2
+        assert stored["verification"]["figure5_rounded_reference"]["signed_zeros_equal"]
 
 
 def test_loader_rejects_missing_or_misidentified_pairs(tmp_path):
@@ -119,7 +95,7 @@ def test_loader_rejects_missing_or_misidentified_pairs(tmp_path):
 
 def test_rules_have_distinct_scripts_and_declared_sidecars():
     rules = (ROOT / "workflow/rules/figures_paper.smk").read_text()
-    assert rules.count("\nrule figure_") == 4
+    assert rules.count("\nrule figure_") == 2
     for figure_id, path in paper.DEFAULT_OUTPUTS.items():
         stem = path.removesuffix(".png")
         assert f"rule figure_{figure_id}:" in rules

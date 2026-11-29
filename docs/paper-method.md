@@ -12,7 +12,7 @@ Its signed-agreement description distinguishes **positive within** and **negativ
 
 ## Packaging boundary
 
-The reusable implementation is packaged independently under `src/greenberg_clustering/` with only NumPy/SciPy dependencies. BRCA/B-ALL-specific preparation, evaluation and tree rendering live in the separate `clustering-reproduction` package under `reproduction/`. Numerical tree inference remains part of the generic paper library. All eight retained plot outputs are centralized under `results/paper/figure_1.*` through `figure_8.*`.
+The reusable implementation is packaged independently under `src/greenberg_clustering/` with only NumPy/SciPy dependencies. BRCA/B-ALL-specific preparation, evaluation and tree rendering live in the separate `clustering-reproduction` package under `reproduction/`. Numerical tree inference remains part of the generic paper library. The four manuscript plot outputs are centralized under `results/paper/` as `figure_1a`, `figure_1b`, `figure_2`, and `figure_3`.
 
 ## Algorithms
 
@@ -28,13 +28,13 @@ The internal empty-set score is zero for this construction, but the empty set is
 
 Section 5.2 describes variance selection, log-transformed expression and distance-derived affinities, but leaves numerical details incomplete.[2] The original eleven historical expression files and complete identity mappings have subsequently been recovered and checked against the official GDC retirement manifest. Top-3000 raw-variance selection followed by `log2(x+1e-16)` and centered **negative distances** reproduces all 55 affinities to about 1e-4. Log base and offset are empirically supported, not recovered author code. The original Figure 3 stochastic settings remain unresolved.
 
-Repository Figures 1, 3 and 4 recompute all 55 pairwise affinities from the verified historical expression files, and 1 and 4 use those affinities for exact inference. Published vector x and y coordinates and the paper’s rounded heatmap annotations are verification targets only. Repository Figure 5 uses the same expression files for its method comparison. Repository Figure 2 is a digitized published reference, not fresh sampling. The unselected perturb-and-MAP plot was removed, while the library algorithm remains available.
+Manuscript Figures 2 and 3 reproduce Greenberg et al.’s Figures 4 and 5, respectively. Both recompute all 55 pairwise affinities from verified historical expression files, and Figure 3 uses those affinities for exact inference. Manuscript Figure 1A uses the same expression files for its method comparison. Published vector coordinates and rounded annotations are verification targets only. The digitized reference data are retained, but the redraw and other unselected plots are no longer generated. Perturb-and-MAP remains available in the library.
 
-The three plots use the paper’s layout, axis labels, and highlights. The heatmaps reproduce every printed cell label to one decimal place, including the mirrored `-0.0` labels for 6a88/0232 in paper Figure 5. The largest scatter-coordinate differences from the digitized paper Figure 2 are 0.000051 PDF points horizontally and 0.000084 vertically. The PDF coordinates are finite-precision references, not full-precision author data; the plots are not claimed to be pixel-identical.
+The two heatmaps use the original paper’s layout, axis labels, and highlights. They reproduce every printed cell label to one decimal place, including the mirrored `-0.0` labels for 6a88/0232 in the original Figure 5. The PDF coordinates are finite-precision references, not full-precision author data; the plots are not claimed to be pixel-identical.
 
 ## Provenance
 
-`resources/paper/source_audit.json` records two byte-identical official supplemental downloads, their sizes, ZIP/PDF SHA-256 values and retrieved URLs. `resources/paper/extraction_provenance.json` records the supplied main PDF checksum and vector-coordinate calibration. Per-figure verification receipts accompany the retained figures. `config/figures.yaml` declares the exact eight-figure keep-list. Historical reports retain their original experiment scope and must not override the current source recovery status.
+`resources/paper/source_audit.json` records two byte-identical official supplemental downloads, their sizes, ZIP/PDF SHA-256 values and retrieved URLs. `resources/paper/extraction_provenance.json` records the supplied main PDF checksum and vector-coordinate calibration. Verification receipts accompany the TCGA figures. `config/figures.yaml` declares the four retained figure assets. Historical reports retain their original experiment scope and must not override the current source recovery status.
 
 ## Sources
 

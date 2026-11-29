@@ -2,7 +2,7 @@
 
 This is a **separate package** from the reusable `greenberg-clustering` library.
 It contains the BRCA/B-ALL experiments, source-data preparation, baseline
-comparisons, plotting helpers, and the eight retained figure renderers.
+comparisons, plotting helpers, and renderers for the four manuscript figures/panels.
 
 - Import name: `clustering_reproduction`
 - Local source: `reproduction/src/clustering_reproduction/`
@@ -12,8 +12,9 @@ comparisons, plotting helpers, and the eight retained figure renderers.
   project root; no raw files are bundled into either package wheel.
 
 From the repository root, `pixi run reproduce` executes the declared Snakemake
-workflow. The plotting scripts remain under `scripts/figures/`, and all retained
-PNG/SVG/PDF outputs are under `results/paper/figure_1.*` through `figure_8.*`.
+workflow. The plotting scripts are under `scripts/figures/`. The SVG outputs
+and their companion files are under `results/paper/` with stems `figure_1a`,
+`figure_1b`, `figure_2`, and `figure_3`.
 Numerical intermediate files stay under `results/selected/`.
 
 The library-only API and package documentation are in the root `LIBRARY.md`.

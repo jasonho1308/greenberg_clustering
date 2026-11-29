@@ -1,4 +1,4 @@
-# Selected ETV6 figures: workbook -> source data -> average-only inference -> PNG.
+# Optional full-cohort ETV6 analysis; these rules write numerical outputs only.
 # Run Snakemake in the project's Pixi environment, from the project root.
 ETV6_SOURCE = "resources/selected/etv6/41467_2025_56229_MOESM6_ESM.xlsx"
 ETV6_DATA = [
@@ -53,39 +53,3 @@ rule prepare_etv6_inference:
         mem_mb=1024
     shell:
         "python scripts/figures/prepare_etv6.py --project-root . --stage inference > {log:q} 2>&1"
-
-
-rule figure_6:
-    input:
-        data=ETV6_DATA,
-        script="scripts/figures/figure_6.py",
-        library="reproduction/src/clustering_reproduction/figures/etv6.py"
-    output:
-        png="results/paper/figure_6.png",
-        svg="results/paper/figure_6.svg",
-        pdf="results/paper/figure_6.pdf"
-    log:
-        "logs/figures/figure_6.log"
-    threads: 1
-    shell:
-        "python scripts/figures/figure_6.py --project-root . --output {output.png:q} > {log:q} 2>&1"
-
-
-rule figure_7:
-    input:
-        inference=ETV6_INFERENCE,
-        script="scripts/figures/figure_7.py",
-        library="reproduction/src/clustering_reproduction/figures/etv6.py",
-        helpers=[
-            "src/greenberg_clustering/large.py",
-            "reproduction/src/clustering_reproduction/full_inference_comparison.py",
-        ]
-    output:
-        png="results/paper/figure_7.png",
-        svg="results/paper/figure_7.svg",
-        pdf="results/paper/figure_7.pdf"
-    log:
-        "logs/figures/figure_7.log"
-    threads: 1
-    shell:
-        "python scripts/figures/figure_7.py --project-root . --output {output.png:q} > {log:q} 2>&1"
