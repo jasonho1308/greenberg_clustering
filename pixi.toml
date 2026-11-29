@@ -12,6 +12,8 @@ figure-1a = "snakemake --cores 1 figure_1a"
 figure-1b = "snakemake --cores 1 figure_1b"
 figure-2 = "snakemake --cores 1 figure_2"
 figure-3 = "snakemake --cores 1 figure_3"
+figure-4 = "snakemake --cores 1 figure_4"
+figure-5 = "snakemake --cores 1 figure_5"
 
 [dependencies]
 python = ">=3.11,<3.14"

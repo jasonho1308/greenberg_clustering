@@ -2,7 +2,7 @@
 
 This is a **separate package** from the reusable `greenberg-clustering` library.
 It contains the BRCA/B-ALL experiments, source-data preparation, baseline
-comparisons, plotting helpers, and renderers for the four manuscript figures/panels.
+comparisons, plotting helpers, and renderers for the six figure panels.
 
 - Import name: `clustering_reproduction`
 - Local source: `reproduction/src/clustering_reproduction/`

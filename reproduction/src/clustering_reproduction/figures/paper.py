@@ -1,4 +1,4 @@
-"""Render the affinity and marginal heatmaps from historical BRCA-11 expression."""
+"""Render the BRCA-11 heatmaps and the two scatterplots from Greenberg et al."""
 from __future__ import annotations
 
 import argparse
@@ -16,12 +16,15 @@ import numpy as np
 import yaml
 
 from clustering_reproduction.original_brca import SOURCE_DIR, load_original, load_settings
-from greenberg_clustering.paper_model import fit_paper, preprocess_expression
+from greenberg_clustering.paper_model import fit_paper, perturb_and_map_details, preprocess_expression
+from greenberg_clustering.partition_utils import empirical_pairs
 
 
 DEFAULT_OUTPUTS = {
     "2": "results/paper/figure_2.png",
     "3": "results/paper/figure_3.png",
+    "4": "results/paper/figure_4.png",
+    "5": "results/paper/figure_5.png",
 }
 
 
@@ -72,7 +75,7 @@ def heatmap(matrix, labels, *, log=False):
     return fig
 
 
-def _score_context(project_root, *, inference=False):
+def _score_context(project_root, *, inference=False, unit_rms=False):
     root = Path(project_root).resolve()
     config = root / "config/paper.yaml"
     cfg = yaml.safe_load(config.read_text())
@@ -84,11 +87,17 @@ def _score_context(project_root, *, inference=False):
     prepared = preprocess_expression(loaded["expression"], top_genes=settings["top_genes"],
                                      epsilon=settings["epsilon"], log_base=settings["log_base"])
     scores = prepared.scores
-    model = fit_paper(scores, temperature=cfg["temperature"]) if inference else None
+    if not np.isfinite(scores).all():
+        raise ValueError("nonfinite BRCA scores")
+    temperature = cfg["temperature"]
+    if unit_rms:
+        upper = scores[np.triu_indices(len(labels), 1)]
+        # Put the affinities and the unit-scale perturbations on comparable scales.
+        temperature = float(np.sqrt(np.mean(upper**2)))
+    model = fit_paper(scores, temperature=temperature) if inference else None
     logs = model.pairwise_log_marginals() if model is not None else None
-
-    if not np.isfinite(scores).all() or (logs is not None and not np.isfinite(logs).all()):
-        raise ValueError("nonfinite BRCA heatmap values")
+    if logs is not None and not np.isfinite(logs).all():
+        raise ValueError("nonfinite BRCA log marginals")
     inputs = (config, settings_path, original / "official_retirement_manifest.tsv",
               original / "sample_mapping.json")
     metadata = {
@@ -102,7 +111,7 @@ def _score_context(project_root, *, inference=False):
         "preprocessing": prepared.metadata,
         "labels": labels, "n_items": len(labels), "n_pairs": len(labels) * (len(labels) - 1) // 2,
         "objective": "sum of within-cluster pairwise scores; Gibbs cluster energies",
-        "temperature": cfg["temperature"],
+        "temperature": temperature,
         "score_matrix": scores.tolist(),
     }
     if model is not None:
@@ -162,6 +171,87 @@ def figure_3(project_root: str | Path = ".", output: str | Path | None = None):
     fig = heatmap(logs, labels, log=True)
     metadata["figure_status"] = "exact log marginals recomputed from original BRCA-11 expression"
     return _save(fig, root, output, "3", metadata)
+
+
+def figure_4(project_root: str | Path = ".", output: str | Path | None = None):
+    """Greenberg et al. Figure 2: recomputed energies vs. exact log marginals."""
+    root, labels, scores, logs, metadata = _score_context(project_root, inference=True)
+    assert logs is not None
+    i, j = np.triu_indices(len(labels), 1)
+    highlighted = [("74ca", "62da", "#66c2a5"), ("74ca", "d6fa", "#d53e4f"),
+                   ("62da", "d6fa", "#fdae61")]
+    highlight_indices = [tuple(sorted((labels.index(a), labels.index(b)))) for a, b, _ in highlighted]
+    regular = np.array([pair not in highlight_indices for pair in zip(i, j)])
+    points = np.column_stack((scores[i, j], logs[i, j]))
+    fig = plt.figure(figsize=PAPER_SIZE)
+    ax = fig.add_axes((.125, .11, .775, .77))
+    regular_points = points[regular]
+    dots = ax.scatter(*regular_points.T, s=36, color="#3288bd", linewidths=1)
+    np.testing.assert_array_equal(dots.get_offsets(), regular_points)
+    for (a, b, color), (row, col) in zip(highlighted, highlight_indices):
+        point = [[scores[row, col], logs[row, col]]]
+        star = ax.scatter(*point[0], marker="*", s=36, color=color, linewidths=1.5,
+                          label=f"{a} & {b}", zorder=4)
+        np.testing.assert_array_equal(star.get_offsets(), point)
+    ax.set(xticks=np.arange(-100, 101, 50), yticks=np.arange(-600, 1, 100),
+           xlim=(-119.251, 142.300), ylim=(-695.732, 39.381))
+    ax.tick_params(labelsize=10, labelfontfamily=PAPER_FONT)
+    ax.set_xlabel("Pairwise Log Energies", fontsize=10, fontfamily=PAPER_FONT)
+    ax.set_ylabel("Pairwise Log Marginals", fontsize=10, fontfamily=PAPER_FONT)
+    ax.set_title("Pairwise Energies and Marginals", fontsize=12, fontfamily=PAPER_FONT)
+    ax.legend(loc="lower right", prop={"family": PAPER_FONT, "size": 10})
+    ax.spines[["top", "right"]].set_visible(False)
+    metadata.update(published_figure=2, figure_status="Recomputed from original BRCA-11 expression")
+    return _save(fig, root, output, "4", metadata)
+
+
+def figure_5(project_root: str | Path = ".", output: str | Path | None = None):
+    """Greenberg et al. Figure 3 experiment: fresh Perturb-and-MAP vs. exact inference."""
+    root, labels, scores, logs, metadata = _score_context(project_root, inference=True, unit_rms=True)
+    assert logs is not None
+    settings = metadata["configuration"]["figure_5"]
+    simulation = perturb_and_map_details(scores, temperature=metadata["temperature"],
+                                         n_samples=settings["n_samples"], seed=settings["seed"])
+    n_samples = len(simulation.samples)
+    i, j = np.triu_indices(len(labels), 1)
+    empirical = empirical_pairs(simulation.samples, len(labels))[i, j]
+    counts = np.rint(empirical * n_samples).astype(int)
+    exact = logs[i, j]
+    seen = counts > 0
+    approximate = np.log(empirical[seen])
+
+    fig, ax = plt.subplots(figsize=(8, 5), layout="constrained")
+    low = min(float(exact.min()), -np.log(n_samples))
+    ax.plot([low, 0], [low, 0], "--", color="0.55", linewidth=1, label="Equal marginals")
+    if seen.any():
+        dots = ax.scatter(exact[seen], approximate, s=27, color="#1f77b4", label="Observed in MAP draws")
+        np.testing.assert_array_equal(dots.get_offsets(), np.column_stack((exact[seen], approximate)))
+    if not seen.all():
+        # Display-only markers below the smallest positive empirical probability.
+        # The underlying estimate is exactly zero (log probability -infinity).
+        ax.scatter(exact[~seen], np.full((~seen).sum(), -np.log(n_samples) - 0.5), marker="v",
+                   s=35, color="#d95f02", label="Zero observations (log = −∞)")
+    ax.set(xlabel="Exact pairwise log marginal",
+           ylabel="Perturb-and-MAP pairwise log marginal",
+           title=f"Approximate vs. Exact Log Marginals\nFresh simulation ({n_samples} MAP draws)")
+    ax.legend()
+    metadata.update({
+        "published_figure": 3,
+        "figure_status": "Fresh simulation from original BRCA-11 expression; original settings not confirmed",
+        "new_simulation": True,
+        "inference_executed": True,
+        "temperature_rule": "RMS of unperturbed off-diagonal pairwise affinities",
+        "perturb_and_map": simulation.metadata,
+        "n_points": len(exact),
+        "n_zero_estimates": int((~seen).sum()),
+        "pairs": [
+            {"pair": [labels[row], labels[col]], "exact_log_marginal": float(log_p),
+             "co_cluster_count": int(count), "approximate_probability": float(prob),
+             "approximate_log_marginal": float(np.log(prob)) if count else None}
+            for row, col, log_p, count, prob in zip(i, j, exact, counts, empirical)
+        ],
+    })
+    return _save(fig, root, output, "5", metadata)
 
 
 def main(figure_id, argv=None):

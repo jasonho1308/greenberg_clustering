@@ -1,10 +1,29 @@
 # greenberg-clustering
 
-An independent Python implementation of exact clustering and uncertainty estimation using the cluster trellis. This repository also reproduces four manuscript figures with Snakemake.
+An independent Python implementation of exact clustering and uncertainty estimation using the cluster trellis. This repository also rebuilds six figure panels with Snakemake.
 
 ## Install
 
 From the repository root, run `python -m pip install .` with Python 3.11 or newer. Only NumPy and SciPy are required at runtime; Snakemake and the datasets are not needed. See [LIBRARY.md](LIBRARY.md) for usage.
+
+## Figures and original-paper numbering
+
+The repository numbers differ from those in [Greenberg et al. (NeurIPS 2018)](https://proceedings.neurips.cc/paper_files/paper/2018/file/29c4a0e4ef7d1969a94a5f4aadd20690-Paper.pdf). Click a figure number to view the committed PNG.
+
+| Repository figure | Original paper | What it shows | Run individually |
+| --- | --- | --- | --- |
+| [1A](figures/figure_1a.png) | No corresponding figure | BRCA clustering and subtype annotations | `pixi run figure-1a` |
+| [1B](figures/figure_1b.png) | No corresponding figure | Matched B-ALL clustering: unrestricted vs. average-linkage tree | `pixi run figure-1b` |
+| [2](figures/figure_2.png) | **Figure 4** | Heatmap of TCGA pairwise affinities | `pixi run figure-2` |
+| [3](figures/figure_3.png) | **Figure 5** | Heatmap of exact TCGA pairwise log marginals | `pixi run figure-3` |
+| [4](figures/figure_4.png) | **Figure 2** | Pairwise energies vs. exact log marginals, recomputed from BRCA expression | `pixi run figure-4` |
+| [5](figures/figure_5.png) | **Figure 3** | Fresh Perturb-and-MAP estimates vs. exact log marginals | `pixi run figure-5` |
+
+![Repository Figure 4: recreates Figure 2 of Greenberg et al.](figures/figure_4.png)
+
+![Repository Figure 5: reruns the comparison in Figure 3 of Greenberg et al.](figures/figure_5.png)
+
+Figure 5 follows the paper's method without using published coordinates. Both methods divide the same expression-derived affinities by their root mean square; Perturb-and-MAP then adds independent unit-scale Gumbel noise for each of 100 draws (seed 2018). These are documented reproduction choices, not confirmed settings from the original experiment. Pairs never clustered together in the draws retain probability zero and are marked separately on the log plot.
 
 ## Reproduce the figures
 
@@ -17,14 +36,7 @@ pixi run reproduce
 
 The Pixi lockfile targets Intel macOS (`osx-64`). Run `pixi run reproduce-dry-run` to preview the jobs. Figure 1B can take several minutes on the first run.
 
-| Output in `results/paper/` | Description | Individual command |
-| --- | --- | --- |
-| `figure_1a.svg` | Historical TCGA-BRCA clustering and subtype annotations | `pixi run figure-1a` |
-| `figure_1b.svg` | Matched B-ALL clustering: unrestricted vs. average-linkage tree | `pixi run figure-1b` |
-| `figure_2.svg` | TCGA pairwise affinities | `pixi run figure-2` |
-| `figure_3.svg` | TCGA exact pairwise log marginals | `pixi run figure-3` |
-
-Numerical intermediates go in `results/selected/`. The workflow runs its own input and numerical checks as part of rendering.
+The workflow writes PNG and SVG files to `results/paper/` and numerical intermediates to `results/selected/`. The PNGs in `figures/` are snapshots for viewing on GitHub.
 
 ## Data and sources
 

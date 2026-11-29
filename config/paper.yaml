@@ -1,2 +1,8 @@
-# Gibbs model temperature for the exact log marginals in Figure 3.
+# Gibbs model temperature for Figures 3 and 4.
 temperature: 1.0
+
+# Figure 5 uses the RMS of the affinities as a shared temperature for both
+# exact inference and Perturb-and-MAP. These are new simulation settings.
+figure_5:
+  n_samples: 100
+  seed: 2018

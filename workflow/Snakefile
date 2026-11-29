@@ -7,9 +7,9 @@ from snakemake.utils import min_version
 min_version("9.0")
 configfile: "config/figures.yaml"
 
-FIGURE_IDS = ("1a", "1b", "2", "3")
+FIGURE_IDS = ("1a", "1b", "2", "3", "4", "5")
 if set(config["figures"]) != set(FIGURE_IDS):
-    raise ValueError("config/figures.yaml must contain exactly manuscript figures 1a, 1b, 2, and 3")
+    raise ValueError(f"config/figures.yaml must contain exactly these figure IDs: {', '.join(FIGURE_IDS)}")
 SELECTED_SVGS = [config["figures"][identifier]["output"] for identifier in FIGURE_IDS]
 
 rule all:
